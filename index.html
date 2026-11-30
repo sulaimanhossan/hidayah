@@ -41,6 +41,19 @@
 .quiz-opt.right{border-color:#1d9e75;background:rgba(29,158,117,.13)}
 .quiz-opt.wrong{border-color:#d64545;background:rgba(214,69,69,.12)}
 .taf{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:11px;margin-top:9px;font-size:14px;line-height:1.75}
+
+.topbar{display:flex;gap:8px;align-items:center;margin:2px 0 10px}
+.avatarbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.pill2{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 13px;font-size:14px;cursor:pointer;color:var(--text)}
+.hijri-line{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}
+.waqt2-top{display:flex;justify-content:space-between;gap:10px}
+.waqt2-stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.waqt2-stats span{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:12.5px}
+.prog{height:9px;background:var(--surface2);border-radius:99px;margin-top:13px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px;transition:width 1s linear}
+.waqt2-bot{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.dotlive{color:var(--pink);font-weight:700;font-size:13px}
+#waqtCount{font-size:16px;color:var(--pink)}
 </style>
 <style>
 .ayah{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -188,21 +201,36 @@
 <main class="page">
 <section class="view active" id="home">
  <div class="greetrow"><div class="greeting" id="todayText">আসসালামু আলাইকুম</div><div class="weather" id="weatherChip" style="display:none"><b id="wTemp"></b><small id="wCond"></small></div></div>
- <div class="subdate" id="dateLine"></div>
- <div class="subdate" id="bnDateLine"></div>
- <div class="segpills"><button class="on" onclick="showView('prayer')">নামাজ</button><button onclick="showView('calendar')">রোজা</button><button onclick="showView('calendar')">ক্যালেন্ডার ও আমল</button></div>
- <div class="waqt-card">
-  <div class="waqt-left">
-   <small>বর্তমান ওয়াক্ত</small>
-   <div class="waqt-name" id="waqtName">লোড হচ্ছে...</div>
-   <div class="waqt-count" id="waqtCount">--:--:--</div>
-   <small id="waqtRange">ওয়াক্ত শেষ হতে বাকি</small>
-   <div class="waqt-next" id="nextPrayer">পরবর্তী নামাজ: ...</div>
+ <div class="topbar">
+  <button class="avatarbtn" onclick="showView('about')"><svg class="ic"><use href="#i-user"/></svg></button>
+  <button class="pill2" onclick="showView('calendar')">📅 <span id="dateLine"></span></button>
+  <span style="flex:1"></span>
+  <button class="pill2" onclick="showView('prayer')">📍 <span id="cityLabel2">ঢাকা</span> ▾</button>
+ </div>
+ <div class="card datecard">
+  <div class="hijri-line"><span id="hijriLine">হিজরি তারিখ লোড হচ্ছে…</span><svg class="ic"><use href="#i-moon"/></svg></div>
+  <div class="subdate" id="bnDateLine" style="margin-top:3px"></div>
+ </div>
+ <div class="card waqt2">
+  <div class="waqt2-top">
+   <div>
+    <small>বর্তমান ওয়াক্ত</small>
+    <div class="waqt-name" id="waqtName">লোড হচ্ছে...</div>
+    <small id="waqtRange">ওয়াক্ত শেষ হতে বাকি</small>
+    <div class="waqt-next" id="nextPrayer">পরবর্তী নামাজ: ...</div>
+   </div>
+   <div class="waqt-right">
+    <div class="minidial"><div id="homeNeedle" class="needle"><i></i><span><svg class="ic"><use href="#i-kaaba"/></svg></span></div><div class="dial-center"></div></div>
+    <div class="qibla-cap" onclick="showView('qibla')"><small>কিবলা দিক</small><b><span id="homeQiblaDeg">২৭৮°</span> মক্কার দিকে ›</b></div>
+   </div>
   </div>
-  <div class="waqt-right">
-   <div class="minidial"><div id="homeNeedle" class="needle"><i></i><span><svg class="ic"><use href="#i-kaaba"/></svg></span></div><div class="dial-center"></div></div>
-   <div class="qibla-cap" onclick="showView('qibla')"><small>কিবলা দিক</small><b><span id="homeQiblaDeg">২৭৮°</span> মক্কার দিকে ›</b></div>
+  <div class="waqt2-stats">
+   <span>সূর্যোদয় <b id="sriseT">–</b></span>
+   <span>সূর্যাস্ত <b id="ssetT">–</b></span>
+   <span>তাহাজ্জুদ শেষ <b id="tahajjudT">–</b></span>
   </div>
+  <div class="prog"><i id="waqtProg"></i></div>
+  <div class="waqt2-bot"><span class="dotlive">● চলমান</span><b id="waqtCount">--:--:--</b></div>
  </div>
  <div class="locrow"><span>📍 <span id="cityLabel">ঢাকা, বাংলাদেশ</span></span><button class="linkbtn" onclick="showView('prayer')">সময়সূচি ও শহর ›</button></div>
  <div class="chips" id="prayerGrid"></div>
@@ -604,7 +632,7 @@ function setFontSize(v){document.body.style.fontSize=v;try{localStorage.setItem(
 function calcZakat(){const num=function(id){const v=parseFloat(toEnDigits(document.getElementById(id).value));return isNaN(v)?0:v};const total=num('zCash')+num('zGold')+num('zSilver')+num('zOther');const debt=num('zDebt');const net=total-debt;const type=document.getElementById('zNisabType').value;const price=num('zPrice');const grams=type==='gold'?87.48:612.36;const nisab=grams*price;const res=document.getElementById('zResult');const money=function(x){return '৳'+bn(Math.round(x).toLocaleString('en-IN'))};if(price<=0){res.innerHTML='<div class="zresult">আগে প্রতি গ্রামের আজকের দাম দিন — নিসাবের মূল্য বের করতে এটি লাগবে।</div>';return}let h='<div class="zresult"><div>মোট সম্পদ: <b>'+money(total)+'</b> · ঋণ বাদে: <b>'+money(net)+'</b></div><div>নিসাবের মূল্য ('+bn(String(grams))+' গ্রাম): <b>'+money(nisab)+'</b></div>';if(net<nisab){h+='<div style="margin-top:8px">আপনার সম্পদ নিসাবের চেয়ে কম — এই মুহূর্তে যাকাত ফরজ নয়।</div>'}else{h+='<div style="margin-top:8px;font-size:17px">আপনার যাকাত: <b style="color:var(--pink)">'+money(net*0.025)+'</b> (মোটের ২.৫%)</div><div class="dua-note">শর্ত: এই সম্পদ পূর্ণ এক চান্দ্র বছর আপনার মালিকানায় থাকতে হবে।</div>'}res.innerHTML=h+'</div>'}
 async function loadWeather(){const coords=CITIES[currentCity]||CITIES['ঢাকা'];const key='hidayah-weather-'+currentCity;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.ts<3600000){showWeather(c);return}}catch(e){}try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+coords[0]+'&longitude='+coords[1]+'&current=temperature_2m,weather_code');const j=await r.json();const data={t:Math.round(j.current.temperature_2m),c:j.current.weather_code,ts:Date.now()};try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}showWeather(data)}catch(e){}}
 function showWeather(d){const map={0:'পরিষ্কার',1:'প্রায় পরিষ্কার',2:'আংশিক মেঘলা',3:'মেঘলা',45:'কুয়াশা',48:'কুয়াশা',51:'গুঁড়ি বৃষ্টি',53:'গুঁড়ি বৃষ্টি',55:'গুঁড়ি বৃষ্টি',61:'হালকা বৃষ্টি',63:'বৃষ্টি',65:'ভারী বৃষ্টি',71:'তুষার',73:'তুষার',75:'তুষার',80:'বৃষ্টির ঝাপটা',81:'বৃষ্টির ঝাপটা',82:'প্রবল ঝাপটা',95:'বজ্রঝড়'};const chip=document.getElementById('weatherChip');if(!chip)return;chip.style.display='block';document.getElementById('wTemp').textContent=bn(d.t)+'°C';document.getElementById('wCond').textContent=(map[d.c]||'আবহাওয়া')+' · '+currentCity}
-function tick(){v33tick();const d=new Date();const greg=d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('todayText').textContent='আসসালামু আলাইকুম';const dl=document.getElementById('dateLine');if(dl)dl.textContent=greg+(HIJRI?' · '+hijriText():'');document.getElementById('gregDate').textContent=greg;const ft=document.getElementById('fastTitle');const day=d.getDay();if(ft)ft.textContent=(day===1||day===4)?('আজ '+(day===1?'সোমবার':'বৃহস্পতিবার')+' — সুন্নত রোজার দিন'):'সোমবার ও বৃহস্পতিবারের সুন্নত রোজা';const cw=currentWaqt();const np=nextPrayerInfo();if(cw&&np){document.getElementById('waqtName').textContent=cw.name;let diff=Math.max(0,Math.floor((np.at-d)/1000));const hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;document.getElementById('waqtCount').textContent=bn(hh)+':'+bn(String(mm).padStart(2,'0'))+':'+bn(String(ss).padStart(2,'0'));document.getElementById('waqtRange').textContent='ওয়াক্ত: '+fmtClock(cw.start)+' – '+fmtClock(cw.end)+' · শেষ হতে বাকি';document.getElementById('nextPrayer').textContent='পরবর্তী নামাজ: '+np.name+' · '+fmtTime(PT[np.key]);if(np.name!==lastNextName){lastNextName=np.name;renderPrayers()}}else{document.getElementById('waqtName').textContent='লোড হচ্ছে...'}}
+function tick(){v33tick();const d=new Date();const greg=d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('todayText').textContent='আসসালামু আলাইকুম';const dl=document.getElementById('dateLine');if(dl)dl.textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'long'});document.getElementById('gregDate').textContent=greg;const ft=document.getElementById('fastTitle');const day=d.getDay();if(ft)ft.textContent=(day===1||day===4)?('আজ '+(day===1?'সোমবার':'বৃহস্পতিবার')+' — সুন্নত রোজার দিন'):'সোমবার ও বৃহস্পতিবারের সুন্নত রোজা';const cw=currentWaqt();const np=nextPrayerInfo();if(cw&&np){document.getElementById('waqtName').textContent=cw.name;let diff=Math.max(0,Math.floor((np.at-d)/1000));const hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;document.getElementById('waqtCount').textContent=hh>0?(bn(hh)+' ঘণ্টা '+bn(mm)+' মিনিট বাকি'):(bn(mm)+' মিনিট '+bn(ss)+' সেকেন্ড বাকি');document.getElementById('waqtRange').textContent='ওয়াক্ত: '+fmtClock(cw.start)+' – '+fmtClock(cw.end)+' · শেষ হতে বাকি';document.getElementById('nextPrayer').textContent='পরবর্তী নামাজ: '+np.name+' · '+fmtTime(PT[np.key]);const wp=document.getElementById('waqtProg');if(wp&&cw.end>cw.start)wp.style.width=Math.min(100,Math.max(0,(d-cw.start)/(cw.end-cw.start)*100))+'%';if(PT){const s1=document.getElementById('sriseT');if(s1){s1.textContent=fmtClock(parseTime(PT.Sunrise));document.getElementById('ssetT').textContent=fmtClock(parseTime(PT.Maghrib));document.getElementById('tahajjudT').textContent=fmtClock(parseTime(PT.Fajr))}}const hj=document.getElementById('hijriLine');if(hj)hj.textContent=HIJRI?hijriText():'';const c2=document.getElementById('cityLabel2');if(c2)c2.textContent=currentCity;if(np.name!==lastNextName){lastNextName=np.name;renderPrayers()}}else{document.getElementById('waqtName').textContent='লোড হচ্ছে...'}}
 const citySel=document.getElementById('citySelect');if(citySel){citySel.value=currentCity;document.getElementById('cityLabel').textContent=currentCity+', বাংলাদেশ'}
 const savedTheme=localStorage.getItem('hidayah-theme');if(savedTheme){setTheme(savedTheme);const ts=document.getElementById('themeSelect');if(ts)ts.value=savedTheme}
 const savedFont=localStorage.getItem('hidayah-font');if(savedFont){document.body.style.fontSize=savedFont;const fs=document.getElementById('fontSelect');if(fs)fs.value=savedFont}
@@ -626,10 +654,10 @@ function amalPct(d){const a=amalGet(d);let n=0;AMAL_ITEMS.forEach(function(x){if
 function toggleAmal(k){const d=new Date();const a=amalGet(d);a[k]=!a[k];try{localStorage.setItem(amalKey(d),JSON.stringify(a))}catch(e){}renderAmal()}
 function renderAmal(){const d=new Date();const a=amalGet(d);const pct=amalPct(d);const ad=document.getElementById('amalDate');if(ad)ad.textContent=d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const ap=document.getElementById('amalPct');if(ap)ap.textContent=bn(pct)+'%';const ar=document.getElementById('amalRing');if(ar)ar.style.strokeDashoffset=(326.7*(1-pct/100)).toFixed(1);const al=document.getElementById('amalList');if(al)al.innerHTML=AMAL_ITEMS.map(function(x){const done=!!a[x[0]];return '<div class="amal-item'+(done?' done':'')+'" onclick="toggleAmal(\''+x[0]+'\')"><span class="amal-box">'+(done?'✓':'')+'</span><b>'+x[1]+'</b></div>'}).join('');const wk=document.getElementById('amalWeek');if(wk){let s='';for(let i=6;i>=0;i--){const dd=new Date(d);dd.setDate(d.getDate()-i);const p=amalPct(dd);s+='<div><i class="'+(p===100?'full':'')+'">'+bn(p)+'</i><small>'+dd.toLocaleDateString('bn-BD',{weekday:'narrow'})+'</small></div>'}wk.innerHTML=s}}
 var forbKey='';
-function fillForb(){if(!PT||!PT.timings)return;const el=document.getElementById('forbRows');if(!el)return;const k=new Date().toDateString()+currentCity;if(forbKey===k)return;forbKey=k;const T=PT.timings;function hm(s){const p=parseTime(s);return p?p.getHours()*60+p.getMinutes():0}function s2(m){const hh=Math.floor(m/60)%24,mm=((m%60)+60)%60;return fmtTime(hh+':'+String(mm).padStart(2,'0'))}const rows=[['সূর্যোদয়ের পর',s2(hm(T.Sunrise))+' — '+s2(hm(T.Sunrise)+15)],['যাওয়াল (যোহরের আগ মুহূর্ত)',s2(hm(T.Dhuhr)-10)+' — '+s2(hm(T.Dhuhr))],['সূর্যাস্তের আগের সময়',s2(hm(T.Maghrib)-15)+' — '+s2(hm(T.Maghrib))]];el.innerHTML=rows.map(function(r){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')}
+function fillForb(){if(!PT||!PT.Sunrise)return;const el=document.getElementById('forbRows');if(!el)return;const k=new Date().toDateString()+currentCity;if(forbKey===k)return;forbKey=k;const T=PT;function hm(s){const p=parseTime(s);return p?p.getHours()*60+p.getMinutes():0}function s2(m){const hh=Math.floor(m/60)%24,mm=((m%60)+60)%60;return fmtTime(hh+':'+String(mm).padStart(2,'0'))}const rows=[['সূর্যোদয়ের পর',s2(hm(T.Sunrise))+' — '+s2(hm(T.Sunrise)+15)],['যাওয়াল (যোহরের আগ মুহূর্ত)',s2(hm(T.Dhuhr)-10)+' — '+s2(hm(T.Dhuhr))],['সূর্যাস্তের আগের সময়',s2(hm(T.Maghrib)-15)+' — '+s2(hm(T.Maghrib))]];el.innerHTML=rows.map(function(r){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')}
 
 function banglaDate(d){const ML=[31,31,31,31,31,30,30,30,30,30,29,31];const MN=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];const SN=['গ্রীষ্মকাল','বর্ষাকাল','শরৎকাল','হেমন্তকাল','শীতকাল','বসন্তকাল'];const gy=d.getFullYear();const leap=(gy%4===0&&gy%100!==0)||gy%400===0;const start=new Date(gy,3,14);let by,base;if(d>=start){by=gy-593;base=start}else{by=gy-594;base=new Date(gy-1,3,14)}const ml=ML.slice();const febYear=base.getFullYear()+1;if((febYear%4===0&&febYear%100!==0)||febYear%400===0)ml[10]=30;let idx=Math.floor((d-base)/86400000);let mi=0;while(idx>=ml[mi]){idx-=ml[mi];mi++}return bn(idx+1)+' '+MN[mi]+' '+bn(by)+' বঙ্গাব্দ · '+SN[Math.floor(mi/2)]}
-function v33tick(){const d=new Date();const bl=document.getElementById('bnDateLine');if(bl&&bl.dataset.d!=d.getDate()){bl.dataset.d=d.getDate();bl.textContent=banglaDate(d)}const fc=document.getElementById('friCard');if(fc)fc.style.display=d.getDay()===5?'block':'none'}
+function v33tick(){const d=new Date();const bl=document.getElementById('bnDateLine');if(bl&&bl.dataset.d!=d.getDate()){bl.dataset.d=d.getDate();bl.textContent=d.toLocaleDateString('bn-BD',{weekday:'long'})+', '+banglaDate(d)}const fc=document.getElementById('friCard');if(fc)fc.style.display=d.getDay()===5?'block':'none'}
 function stepDhikr(dd){const a=dhikrList();dhikr=a[(a.indexOf(dhikr)+dd+a.length)%a.length];count=0;updateCount()}
 async function loadTafsir(i){const box=document.getElementById('taf-'+i);if(!box)return;if(box.style.display==='block'){box.style.display='none';return}box.style.display='block';if(box.dataset.done)return;const key=curSurah+':'+curPairs[i].n;const ck='hidayah-taf-'+key;const cached=localStorage.getItem(ck);if(cached){box.innerHTML='<b>তাফসীর (ফাতহুল মাজীদ):</b><br>'+cached;box.dataset.done=1;return}box.textContent='তাফসীর লোড হচ্ছে...';try{const r=await fetch('https://api.quran.com/api/v4/tafsirs/381/by_ayah/'+key);const j=await r.json();const t=((j.tafsir&&j.tafsir.text)||'').replace(/<[^>]+>/g,'').trim();if(!t){box.textContent='এই আয়াতের তাফসীর এই সূত্রে আলাদাভাবে দেওয়া নেই।';box.dataset.done=1;return}try{localStorage.setItem(ck,t)}catch(e){}box.innerHTML='<b>তাফসীর (ফাতহুল মাজীদ):</b><br>'+t;box.dataset.done=1}catch(e){box.textContent='তাফসীর লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'}}
 renderAsma();renderLetters();renderMasala();startQuiz();renderAmal();
