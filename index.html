@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- হিদায়াহ (HIDAYAH) — v3.15 -->
+<!-- হিদায়াহ (HIDAYAH) — v3.15.1 -->
 <html lang="bn">
 <head>
 <meta charset="utf-8">
@@ -294,6 +294,37 @@
 .obcard b{display:block;font-size:16.5px}
 .obcard .obmob{color:#2563eb;font-size:15.5px}
 .obcard small{color:var(--muted);display:block;margin-top:2px;font-size:12.5px}
+/* ===== v3.15.1: ডার্ক মোড (html[data-dark="1"]) ===== */
+html[data-dark="1"]{color-scheme:dark;--pink-soft:#2c1e24!important;--ink:#f3e9ec!important;--muted:#b3a3a9!important;--bg:#171114!important;--card:#211a1e!important;--line:#3d2c34!important;--border:#4a3640!important;--shadow:0 10px 30px rgba(0,0,0,.45)!important;--surface:#211a1e;--surface2:#2c2126;--text:#f3e9ec}
+html[data-dark="1"] body{background:linear-gradient(160deg,#1d1418 0%,#171114 46%,#191410 100%)}
+html[data-dark="1"] .card,html[data-dark="1"] .prayer,html[data-dark="1"] .quick button,html[data-dark="1"] .creatorstrip,html[data-dark="1"] .obcity,html[data-dark="1"] .obfield,html[data-dark="1"] .obcard{background:var(--card)}
+html[data-dark="1"] .pill,html[data-dark="1"] .outline,html[data-dark="1"] .smallbtn,html[data-dark="1"] .ask input,html[data-dark="1"] .search,html[data-dark="1"] .setting-row select,html[data-dark="1"] .setting-row input{background:var(--card);color:var(--ink)}
+html[data-dark="1"] .pill,html[data-dark="1"] .chip .st,html[data-dark="1"] .quick .go{color:#3ec98f}
+html[data-dark="1"] .tabs{background:rgba(23,17,20,.94);box-shadow:0 -8px 25px rgba(0,0,0,.5)}
+html[data-dark="1"] .tabs button{color:#9d8d94}
+html[data-dark="1"] .feature{border-bottom-color:var(--line)}
+html[data-dark="1"] .arabic{color:#f0e6da}
+html[data-dark="1"] .surah .translation{color:#b3a3a9}
+html[data-dark="1"] .counter{border-color:#4a2436;background:radial-gradient(#241a1f,#1d1518);box-shadow:inset 0 0 0 5px #241a1f}
+html[data-dark="1"] .tag{background:#2c1e24}
+html[data-dark="1"] .notice{background:#2e2410;border-color:#5c4a1e;color:#e8cf8f}
+html[data-dark="1"] .letter-cell,html[data-dark="1"] .cal-cell{background:#2c2126}
+html[data-dark="1"] .dial,html[data-dark="1"] .minidial{background:radial-gradient(circle,#2a2126 55%,var(--pink-soft))}
+html[data-dark="1"] .waqt-card{background:linear-gradient(135deg,#2c1e24,#211a1e)}
+html[data-dark="1"] .wxcard{background:linear-gradient(160deg,#10395c,#0d2c47);color:#cfe6f7;border-color:#1d4a73}
+html[data-dark="1"] .wxtemp,html[data-dark="1"] .wxcond,html[data-dark="1"] .wxcity{color:#e8f3fb}
+html[data-dark="1"] .wxdeg{border-color:#e8f3fb}
+html[data-dark="1"] .wxline{color:#a9c6dd}
+html[data-dark="1"] .clockcard{background:linear-gradient(160deg,#33202a,#2a211a)}
+html[data-dark="1"] .csinfo span{color:#7db4ff}
+html[data-dark="1"] .cspill{background:#16324f;color:#9cc8ff}
+html[data-dark="1"] .csdot{border-color:var(--card)}
+html[data-dark="1"] #obOverlay{background:linear-gradient(180deg,#1d1418 0%,#171114 100%)}
+html[data-dark="1"] .obdots span{background:#4a3640}
+html[data-dark="1"] .obdots span.on{background:var(--pink)}
+html[data-dark="1"] .obcard .obmob{color:#7db4ff}
+html[data-dark="1"] .obav .obplus{border-color:var(--card)}
+html[data-dark="1"] footer{color:#8a7a81}
 </style>
 
 <body>
@@ -693,13 +724,14 @@
   <div class="setting-row row"><label>থিম</label><select id="themeSelect" onchange="setTheme(this.value)"><option value="pink">গোলাপি · সাদা · গোল্ড</option><option value="green">সবুজ · সাদা · গোল্ড</option><option value="blue">নীল · সাদা · গোল্ড</option></select></div>
   <div class="setting-row row"><label>ফন্ট সাইজ</label><select id="fontSelect" onchange="setFontSize(this.value)"><option value="14px">স্বাভাবিক</option><option value="16px">বড়</option><option value="18px">আরও বড়</option></select></div>
   <div class="setting-row row" id="prayerAlertRow" style="display:none"><label>নামাজের সময় নোটিফিকেশন</label><input type="checkbox" id="prayerAlertToggle" onchange="hvPrayerAlerts(this.checked)"></div>
+  <div class="setting-row row"><label>ডার্ক মোড</label><input type="checkbox" id="darkToggle" onchange="setDark(this.checked)"></div>
   <div class="setting-row"><button class="outline" onclick="alert('HIDAYAH — আপনার প্রতিদিনের ইসলামিক সঙ্গী')">অ্যাপ সম্পর্কে</button></div>
  </div>
  <div class="card" id="accountCard">
   <div class="setting-row row"><label>আমার অ্যাকাউন্ট</label><span class="tag">ঐচ্ছিক</span></div>
   <div id="accountBody"><p class="muted">লোড হচ্ছে...</p></div>
  </div>
- <div class="card" style="text-align:center"><img id="setLogo" alt="হিদায়াহ লোগো" style="width:84px;height:84px;border-radius:20px"><h2 style="color:var(--pink);margin:8px 0">হিদায়াহ</h2><small class="muted">সংস্করণ ৩.১৫ (প্রফেশনাল) · বাংলাদেশ</small></div>
+ <div class="card" style="text-align:center"><img id="setLogo" alt="হিদায়াহ লোগো" style="width:84px;height:84px;border-radius:20px"><h2 style="color:var(--pink);margin:8px 0">হিদায়াহ</h2><small class="muted">সংস্করণ ৩.১৫.১ (প্রফেশনাল) · বাংলাদেশ</small></div>
 </section>
 <footer>হিদায়াহ · আপনার প্রতিদিনের ইসলামিক সঙ্গী</footer>
 
@@ -865,6 +897,7 @@ function addCustomDhikr(){const inp=document.getElementById('customDhikr');const
 function pickCity(name){if(!CITIES[name])name='ঢাকা';currentCity=name;try{localStorage.setItem('hidayah-city',name)}catch(e){}var cs=document.getElementById('citySelect');if(cs)cs.value=name;var cl=document.getElementById('cityLabel');if(cl)cl.textContent=name+', বাংলাদেশ';var c2=document.getElementById('cityLabel2');if(c2)c2.textContent=name;var sc=document.getElementById('stripCity');if(sc)sc.textContent=name;var wx=document.getElementById('wxCity');if(wx)wx.textContent=name;PT=null;loadPrayerTimes();updateQiblaInfo();loadWeather()}
 function changeCity(){pickCity(document.getElementById('citySelect').value)}
 function setTheme(v){const root=document.documentElement.style;if(v==='green'){root.setProperty('--pink','#08745e');root.setProperty('--pink2','#36a58c');root.setProperty('--pink-soft','#e9f7f2')}else if(v==='blue'){root.setProperty('--pink','#1565c0');root.setProperty('--pink2','#42a5f5');root.setProperty('--pink-soft','#e8f2fb')}else{root.setProperty('--pink','#e90068');root.setProperty('--pink2','#ff4c91');root.setProperty('--pink-soft','#fff0f6')}try{localStorage.setItem('hidayah-theme',v)}catch(e){}}
+function setDark(on){var h=document.documentElement;if(on){h.setAttribute('data-dark','1')}else{h.removeAttribute('data-dark')}try{localStorage.setItem('hidayah-dark',on?'1':'0')}catch(e){}var dt=document.getElementById('darkToggle');if(dt)dt.checked=!!on}
 function setFontSize(v){document.body.style.fontSize=v;try{localStorage.setItem('hidayah-font',v)}catch(e){}}
 function calcZakat(){const num=function(id){const v=parseFloat(toEnDigits(document.getElementById(id).value));return isNaN(v)?0:v};const total=num('zCash')+num('zGold')+num('zSilver')+num('zOther');const debt=num('zDebt');const net=total-debt;const type=document.getElementById('zNisabType').value;const price=num('zPrice');const grams=type==='gold'?87.48:612.36;const nisab=grams*price;const res=document.getElementById('zResult');const money=function(x){return '৳'+bn(Math.round(x).toLocaleString('en-IN'))};if(price<=0){res.innerHTML='<div class="zresult">আগে প্রতি গ্রামের আজকের দাম দিন — নিসাবের মূল্য বের করতে এটি লাগবে।</div>';return}let h='<div class="zresult"><div>মোট সম্পদ: <b>'+money(total)+'</b> · ঋণ বাদে: <b>'+money(net)+'</b></div><div>নিসাবের মূল্য ('+bn(String(grams))+' গ্রাম): <b>'+money(nisab)+'</b></div>';if(net<nisab){h+='<div style="margin-top:8px">আপনার সম্পদ নিসাবের চেয়ে কম — এই মুহূর্তে যাকাত ফরজ নয়।</div>'}else{h+='<div style="margin-top:8px;font-size:17px">আপনার যাকাত: <b style="color:var(--pink)">'+money(net*0.025)+'</b> (মোটের ২.৫%)</div><div class="dua-note">শর্ত: এই সম্পদ পূর্ণ এক চান্দ্র বছর আপনার মালিকানায় থাকতে হবে।</div>'}res.innerHTML=h+'</div>'}
 async function loadWeather(){const coords=CITIES[currentCity]||CITIES['ঢাকা'];const key='hidayah-weather-'+currentCity;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.ts<3600000){showWeather(c);return}}catch(e){}try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+coords[0]+'&longitude='+coords[1]+'&current=temperature_2m,weather_code');const j=await r.json();const data={t:Math.round(j.current.temperature_2m),c:j.current.weather_code,ts:Date.now()};try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}showWeather(data)}catch(e){}}
@@ -873,6 +906,7 @@ var _ptDay='';
 function tick(){var _td=new Date();var _tds=_td.getFullYear()+'-'+_td.getMonth()+'-'+_td.getDate();if(!_ptDay)_ptDay=_tds;else if(_tds!==_ptDay){_ptDay=_tds;loadPrayerTimes();renderDailyHadith();renderSunnah();renderAmalHome();setTimeout(function(){loadPrayerTimes()},60000)}v33tick();const d=new Date();const greg=d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});var _tt=document.getElementById('todayText');if(_tt)_tt.textContent='আসসালামু আলাইকুম';const dl=document.getElementById('dateLine');if(dl)dl.textContent=d.toLocaleDateString('bn-BD',{day:'numeric',month:'long'});document.getElementById('gregDate').textContent=greg;const ft=document.getElementById('fastTitle');const day=d.getDay();if(ft)ft.textContent=(day===1||day===4)?('আজ '+(day===1?'সোমবার':'বৃহস্পতিবার')+' — সুন্নত রোজার দিন'):'সোমবার ও বৃহস্পতিবারের সুন্নত রোজা';const cw=currentWaqt();const np=nextPrayerInfo();if(cw&&np){document.getElementById('waqtName').textContent=cw.name;let diff=Math.max(0,Math.floor((np.at-d)/1000));const hh=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=diff%60;document.getElementById('waqtCount').textContent=hh>0?(bn(hh)+' ঘণ্টা '+bn(mm)+' মিনিট বাকি'):(bn(mm)+' মিনিট '+bn(ss)+' সেকেন্ড বাকি');document.getElementById('waqtRange').textContent='ওয়াক্ত: '+fmtClock(cw.start)+' – '+fmtClock(cw.end)+' · শেষ হতে বাকি';const wp=document.getElementById('waqtProg');if(wp){const t2m=function(s){const p=String(s).split(':');return Number(p[0])*60+Number(p[1])};let st=t2m(cw.start),en=t2m(cw.end),nw=d.getHours()*60+d.getMinutes();if(en<=st)en+=1440;if(nw<st)nw+=1440;wp.style.width=Math.min(100,Math.max(0,(nw-st)/(en-st)*100))+'%';var pc=Math.min(1,Math.max(0,(nw-st)/(en-st)));var af=document.getElementById('arcFg');if(af)af.setAttribute('stroke-dasharray',(pc*100)+' 100');var am=document.getElementById('arcMark');if(am){var th=Math.PI*(1-pc);am.style.left=((160+140*Math.cos(th))/320*100)+'%';am.style.top=((115-95*Math.sin(th)-14)/104*100)+'%';var isnight=(cw.name==='এশা'||cw.name==='মাগরিব'||cw.name==='ফজর');var ic=isnight?'#i-moon':'#i-sun';if(am.getAttribute('data-ic')!==ic){am.setAttribute('data-ic',ic);am.innerHTML='<svg class="ic"><use href="'+ic+'"/></svg>'}}var as1=document.getElementById('arcStart');if(as1)as1.textContent=cw.name+' শুরু '+fmtClock(cw.start);var ae1=document.getElementById('arcEnd');if(ae1)ae1.textContent=(cw.name==='এশা'?'তাহাজ্জুদ শেষ ':'ওয়াক্ত শেষ ')+fmtClock(cw.end);var nn=document.getElementById('nextName');if(nn)nn.textContent=np.name;var nc=document.getElementById('nextCount');if(nc)nc.textContent=bn(hh)+':'+bn(String(mm).padStart(2,'0'))+':'+bn(String(ss).padStart(2,'0'));var wc=document.getElementById('waqtCard');if(wc){wc.classList.toggle('night',isnight);wc.classList.toggle('day',!isnight)}}if(PT){const s1=document.getElementById('sriseT');if(s1){s1.textContent=fmtClock(PT.Sunrise);document.getElementById('ssetT').textContent=fmtClock(PT.Maghrib);var _tj=document.getElementById('tahajjudT');if(_tj)_tj.textContent=fmtClock(PT.Fajr)}}const hj=document.getElementById('hijriLine');if(hj)hj.textContent=HIJRI?hijriText():'';const c2=document.getElementById('cityLabel2');if(c2)c2.textContent=currentCity;if(np.name!==lastNextName){lastNextName=np.name;renderPrayers()}}else{document.getElementById('waqtName').textContent='লোড হচ্ছে...'}}
 const citySel=document.getElementById('citySelect');if(citySel){citySel.value=currentCity;document.getElementById('cityLabel').textContent=currentCity+', বাংলাদেশ'}
 const savedTheme=localStorage.getItem('hidayah-theme');if(savedTheme){setTheme(savedTheme);const ts=document.getElementById('themeSelect');if(ts)ts.value=savedTheme}
+const savedDark=localStorage.getItem('hidayah-dark');if(savedDark==='1'){setDark(true)}
 const savedFont=localStorage.getItem('hidayah-font');if(savedFont){document.body.style.fontSize=savedFont;const fs=document.getElementById('fontSelect');if(fs)fs.value=savedFont}
 renderSurahs();renderDuas();renderHadiths();updateCount();updateQiblaInfo();loadPrayerTimes();tick();setInterval(tick,1000);loadWeather();try{history.replaceState({v:'home'},'')}catch(e){}window._curView='home';try{renderDailyHadith()}catch(e){}
 
@@ -980,7 +1014,7 @@ try{if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').c
 })();
 
 /* ===== Phase 5: ডাটা সিঙ্ক (লগইন থাকলে — Supabase user_data) ===== */
-var SYNC_FIXED=['qaza','bm','hbm','count','target','rounds','custom-dhikrs','city','theme','font'];
+var SYNC_FIXED=['qaza','bm','hbm','count','target','rounds','custom-dhikrs','city','theme','font','dark'];
 var SYNC_STATUS='idle',SYNC_LAST_OK=0,SYNC_RUNNING=false,SYNC_TIMER=null,SYNC_BOOTED_FOR='';
 function syHash(s){var h=0x811c9dc5;s=String(s);for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
 function syState(){try{var j=JSON.parse(localStorage.getItem('hidayah-sync-state')||'{}');return (j&&typeof j==='object'&&!Array.isArray(j))?j:{}}catch(e){return{}}}
