@@ -1,6 +1,6 @@
 /* হিদায়াহ — Service Worker: অ্যাপ শেল ক্যাশ (অফলাইনে অ্যাপ খোলার জন্য) */
-var CACHE = 'hidayah-shell-v141';
-var SHELL = ['./', './index.html'];
+var CACHE = 'hidayah-shell-v15';
+var SHELL = ['./', './index.html', './SolaimanLipi.ttf'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

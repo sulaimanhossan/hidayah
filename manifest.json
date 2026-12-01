@@ -1,0 +1,17 @@
+{
+  "name": "হিদায়াহ — HIDAYAH",
+  "short_name": "হিদায়াহ",
+  "description": "আপনার প্রতিদিনের ইসলামিক সঙ্গী — নামাজের সময়, কুরআন, দোয়া, হাদিস, তাসবীহ ও যাকাত।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8fb",
+  "theme_color": "#e90068",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
