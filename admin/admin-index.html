@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হিদায়াহ — অ্যাডমিন প্যানেল</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<meta name="theme-color" content="#e90068">
+<style>
+@font-face{font-family:'SolaimanLipi';src:url('../SolaimanLipi.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:'SolaimanLipi','Hind Siliguri',system-ui,sans-serif;background:linear-gradient(180deg,#fff7fa,#fdeef4);color:#26303b;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:17px}
+.fld{width:100%;padding:11px 13px;border:1.5px solid #f0c9da;border-radius:12px;background:#fff;color:#26303b}
+.fld:focus{outline:2px solid #f48fb1;border-color:#e90068}
+label.lbl{display:block;font-size:15px;color:#8a5a6e;margin:12px 0 5px}
+.btn{background:#e90068;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:17px}
+.btn:hover{background:#c2185b}
+.btn.ghost{background:#fff;color:#c2185b;border:1.5px solid #e90068}
+.btn.danger{background:#fff;color:#b3261e;border:1.5px solid #e57373}
+.btn.small{padding:6px 16px;font-size:15px}
+.btn:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+.err{background:#fde8e8;color:#b3261e;border-radius:12px;padding:10px 14px;font-size:15px;display:none;margin-top:12px}
+.note{font-size:14px;color:#8a5a6e}
+/* login */
+#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.login-card{background:#fff;border-radius:22px;box-shadow:0 10px 34px rgba(194,24,91,.14);padding:34px 30px;width:min(410px,94vw);text-align:center}
+.login-card h1{color:#c2185b;margin:6px 0 2px;font-size:30px}
+.login-card .sub{color:#8a5a6e;font-size:15px;margin-bottom:8px}
+.login-card form{text-align:left}
+/* layout */
+#appView{display:none;min-height:100vh}
+.sidebar{width:232px;flex:0 0 232px;background:#fff;border-right:1px solid #f6dbe7;padding:20px 14px;position:sticky;top:0;height:100vh}
+.sidebar .brand{color:#c2185b;font-size:24px;font-weight:bold;padding:2px 10px 4px}
+.sidebar .who{padding:0 10px 14px;border-bottom:1px solid #f6dbe7;margin-bottom:12px}
+.sidebar .who .nm{font-size:17px}
+.sidebar .who .rl{font-size:13px;color:#c2185b;background:#fde3ee;border-radius:999px;padding:1px 10px;display:inline-block;margin-top:3px}
+.navbtn{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 14px;border-radius:12px;font-size:17px;color:#26303b;margin-bottom:4px}
+.navbtn:hover{background:#fff0f5}
+.navbtn.active{background:#fde3ee;color:#c2185b;font-weight:bold}
+.navbtn.logout{color:#b3261e;margin-top:14px}
+.main{flex:1;padding:22px 20px 60px;min-width:0}
+.main .inner{max-width:980px;margin:0 auto}
+.main h2{color:#c2185b;margin:2px 0 16px;font-size:26px}
+.card{background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(194,24,91,.08);padding:18px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat .num{font-size:36px;color:#c2185b;line-height:1.1}
+.stat .cap{color:#8a5a6e;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:9px 8px;border-bottom:1px solid #f6dbe7;text-align:left;vertical-align:top}
+th{color:#8a5a6e;font-size:14px}
+.badge{display:inline-block;padding:1px 11px;border-radius:999px;font-size:13px}
+.badge.on{background:#e6f4ea;color:#137333}
+.badge.off{background:#fde8e8;color:#b3261e}
+.badge.aud{background:#fde3ee;color:#c2185b}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f6dbe7}
+.switchrow:last-child{border-bottom:0}
+pre.raw{background:#faf3f6;border:1px solid #f6dbe7;border-radius:12px;padding:12px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-word}
+textarea.fld{min-height:90px;resize:vertical}
+textarea.json{min-height:130px;font-family:ui-monospace,monospace;font-size:14px}
+.checkline{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:16px}
+.checkline input{width:19px;height:19px;accent-color:#e90068}
+select.fld{padding:9px 11px}
+select.mini{font-size:15px;padding:6px 9px;border:1.5px solid #f0c9da;border-radius:10px;background:#fff}
+h3.formt{margin:0 0 4px;color:#26303b;font-size:19px}
+.toast-wrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:92vw}
+.toast{background:#26303b;color:#fff;padding:11px 22px;border-radius:12px;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
+.toast.err{background:#b3261e}
+.empty{color:#8a5a6e;text-align:center;padding:22px 0}
+@media(max-width:720px){
+  #appView{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;border-right:0;border-bottom:1px solid #f6dbe7}
+  .sidebar .navrow{display:flex;flex-wrap:wrap;gap:4px}
+  .navbtn{width:auto;margin-bottom:0}
+  .navbtn.logout{margin-top:0}
+  .main{padding:16px 12px 50px}
+  table{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== লগইন ===== -->
+<div id="loginView">
+  <div class="login-card">
+    <div style="font-size:44px">🕌</div>
+    <h1>হিদায়াহ</h1>
+    <div class="sub">অ্যাডমিন প্যানেল — শুধুমাত্র দায়িত্বপ্রাপ্তদের জন্য</div>
+    <form id="loginForm">
+      <label class="lbl" for="liEmail">ইমেইল</label>
+      <input class="fld" id="liEmail" type="email" required autocomplete="username" placeholder="admin@example.com">
+      <label class="lbl" for="liPass">পাসওয়ার্ড</label>
+      <input class="fld" id="liPass" type="password" required autocomplete="current-password" placeholder="••••••••">
+      <div class="err" id="loginErr"></div>
+      <button class="btn" id="liBtn" type="submit" style="width:100%;margin-top:18px">প্রবেশ করুন</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== প্যানেল ===== -->
+<div id="appView">
+  <aside class="sidebar">
+    <div class="brand">হিদায়াহ</div>
+    <div class="who">
+      <div class="nm" id="adminName">—</div>
+      <span class="rl" id="adminRole">—</span>
+    </div>
+    <div class="navrow">
+      <button class="navbtn" data-nav="dashboard">📊 ড্যাশবোর্ড</button>
+      <button class="navbtn" data-nav="notices">📢 নোটিশ</button>
+      <button class="navbtn" data-nav="users">👥 ব্যবহারকারী</button>
+      <button class="navbtn" data-nav="settings">⚙️ অ্যাপ সেটিংস</button>
+      <button class="navbtn" data-nav="content">🧩 কনটেন্ট</button>
+      <button class="navbtn" data-nav="broadcast">🔔 বিজ্ঞপ্তি</button>
+      <button class="navbtn logout" id="logoutBtn">🚪 লগআউট</button>
+    </div>
+  </aside>
+
+  <main class="main"><div class="inner">
+
+    <!-- ড্যাশবোর্ড -->
+    <section id="sec-dashboard">
+      <h2>ড্যাশবোর্ড</h2>
+      <div class="cards">
+        <div class="card stat"><div class="num" id="stTotalUsers">…</div><div class="cap">মোট ব্যবহারকারী</div></div>
+        <div class="card stat"><div class="num" id="stNewUsers">…</div><div class="cap">গত ৭ দিনে নতুন</div></div>
+        <div class="card stat"><div class="num" id="stUserData">…</div><div class="cap">সিঙ্ক করা তথ্যের সারি</div></div>
+        <div class="card stat"><div class="num" id="stActiveNotices">…</div><div class="cap">সক্রিয় নোটিশ</div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:18px">স্বাগতম, <b id="dashName">—</b></div>
+        <div class="note" id="dashRoleLine" style="margin-top:4px"></div>
+        <div class="note" style="margin-top:8px">বাম পাশের মেনু থেকে নোটিশ, ব্যবহারকারী, সেটিংস ও কনটেন্ট পরিচালনা করুন।</div>
+      </div>
+    </section>
+
+    <!-- নোটিশ -->
+    <section id="sec-notices" style="display:none">
+      <h2>নোটিশ</h2>
+      <div class="card">
+        <h3 class="formt" id="noticeFormTitle">নতুন নোটিশ</h3>
+        <form id="noticeForm">
+          <input type="hidden" id="nId">
+          <label class="lbl" for="nTitle">শিরোনাম</label>
+          <input class="fld" id="nTitle" required maxlength="200" placeholder="নোটিশের শিরোনাম">
+          <label class="lbl" for="nBody">বিবরণ</label>
+          <textarea class="fld" id="nBody" required placeholder="নোটিশের বিস্তারিত লিখুন"></textarea>
+          <label class="lbl" for="nAudience">কাদের জন্য</label>
+          <select class="fld" id="nAudience">
+            <option value="all">সবাই</option>
+            <option value="users">ব্যবহারকারী</option>
+            <option value="admins">অ্যাডমিন</option>
+          </select>
+          <label class="checkline"><input type="checkbox" id="nActive" checked> সক্রিয় (অ্যাপে দেখাবে)</label>
+          <div class="err" id="noticeErr"></div>
+          <div class="rowbtns" style="margin-top:16px">
+            <button class="btn" type="submit" id="nSaveBtn">সংরক্ষণ করুন</button>
+            <button class="btn ghost" type="button" id="nCancelBtn" style="display:none">বাতিল</button>
+          </div>
+          <div class="note" id="noticePermNote" style="margin-top:10px"></div>
+        </form>
+      </div>
+      <div id="noticeList"></div>
+    </section>
+
+    <!-- ব্যবহারকারী -->
+    <section id="sec-users" style="display:none">
+      <h2>ব্যবহারকারী</h2>
+      <div class="card">
+        <div class="note" id="usersNote" style="margin-bottom:10px"></div>
+        <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>নাম</th><th>ইমেইল</th><th>ভূমিকা</th><th>অবস্থা</th><th>যোগ দিয়েছেন</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="5" class="empty">লোড হচ্ছে…</td></tr></tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- অ্যাপ সেটিংস -->
+    <section id="sec-settings" style="display:none">
+      <h2>অ্যাপ সেটিংস</h2>
+      <div class="note" id="settingsNote" style="margin-bottom:12px"></div>
+      <div id="settingsWrap"><div class="card empty">লোড হচ্ছে…</div></div>
+    </section>
+
+    <!-- কনটেন্ট -->
+    <section id="sec-content" style="display:none">
+      <h2>কনটেন্ট</h2>
+      <div class="card">
+        <h3 class="formt" id="contentFormTitle">নতুন কনটেন্ট</h3>
+        <form id="contentForm">
+          <input type="hidden" id="cId">
+          <label class="lbl" for="cKind">ধরন (kind)</label>
+          <input class="fld" id="cKind" required maxlength="60" placeholder="যেমন: banner, link, text">
+          <label class="lbl" for="cTitle">শিরোনাম (ঐচ্ছিক)</label>
+          <input class="fld" id="cTitle" maxlength="200" placeholder="শিরোনাম">
+          <label class="lbl" for="cSort">ক্রম (sort)</label>
+          <input class="fld" id="cSort" type="number" value="0">
+          <label class="lbl" for="cPayload">তথ্য (payload — JSON)</label>
+          <textarea class="fld json" id="cPayload" spellcheck="false">{}</textarea>
+          <label class="checkline"><input type="checkbox" id="cActive" checked> সক্রিয়</label>
+          <div class="err" id="contentErr"></div>
+          <div class="rowbtns" style="margin-top:16px">
+            <button class="btn" type="submit" id="cSaveBtn">সংরক্ষণ করুন</button>
+            <button class="btn ghost" type="button" id="cCancelBtn" style="display:none">বাতিল</button>
+          </div>
+          <div class="note" id="contentPermNote" style="margin-top:10px"></div>
+        </form>
+      </div>
+      <div id="contentList"></div>
+    </section>
+
+    <section id="sec-broadcast" style="display:none">
+      <h2>বিজ্ঞপ্তি পাঠান</h2>
+      <div class="card">
+        <p style="margin-top:0;color:#8a5a6e">এখানে লেখা বার্তা সব ব্যবহারকারীর অ্যাপের নোটিফিকেশন (ঘণ্টা) অপশনে পৌঁছে যাবে।</p>
+        <label class="lbl" for="bcText">বার্তা</label>
+        <textarea id="bcText" rows="3" maxlength="300" style="width:100%;box-sizing:border-box" placeholder="যেমন: আগামীকাল জুমার দিন — সূরা কাহফ পড়তে ভুলবেন না"></textarea>
+        <div class="rowbtns" style="margin-top:10px"><button type="button" class="btn" id="bcSend" onclick="sendBroadcast()">সবাইকে পাঠান</button></div>
+        <p id="bcStatus" style="color:#8a5a6e"></p>
+      </div>
+    </section>
+
+
+  </div></main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+var SB_URL = 'https://diyqsmjrzyczcfkstqpy.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpeXFzbWpyenljemNma3N0cXB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODEwOTksImV4cCI6MjExMTY1NzA5OX0.TCadu2o8P1JRGKVU6aQYvf9X6TtcAvFuLUV_HaQ8udw';
+var sb = window.supabase.createClient(SB_URL, SB_KEY);
+var me = null;               // নিজের profiles সারি
+var noticeCache = [];
+var contentCache = [];
+
+var ROLE_BN = { super_admin: 'সুপার অ্যাডমিন', admin: 'অ্যাডমিন', moderator: 'মডারেটর', user: 'ব্যবহারকারী' };
+var STATUS_BN = { active: 'সক্রিয়', deactivated: 'নিষ্ক্রিয়' };
+var AUD_BN = { all: 'সবাই', users: 'ব্যবহারকারী', admins: 'অ্যাডমিন' };
+var STAFF = ['super_admin', 'admin', 'moderator'];
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function bnDate(iso) {
+  if (!iso) return '—';
+  try { return new Date(iso).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  catch (e) { return String(iso).slice(0, 10); }
+}
+function toast(msg, isErr) {
+  var t = document.createElement('div');
+  t.className = 'toast' + (isErr ? ' err' : '');
+  t.textContent = msg;
+  $('toastWrap').appendChild(t);
+  setTimeout(function () { t.remove(); }, 3400);
+}
+function showErr(el, msg) { el.textContent = msg || ''; el.style.display = msg ? 'block' : 'none'; }
+function friendlyErr(e) {
+  var m = (e && e.message) ? e.message : '';
+  if (/Invalid login credentials/i.test(m)) return 'ইমেইল বা পাসওয়ার্ড মিলছে না। আবার চেষ্টা করুন।';
+  if (/Email not confirmed/i.test(m)) return 'ইমেইলটি এখনো নিশ্চিত করা হয়নি।';
+  if (/permission|row-level security|RLS/i.test(m)) return 'আপনার এই কাজের অনুমতি নেই।';
+  if (/Failed to fetch|NetworkError|network/i.test(m)) return 'ইন্টারনেট সংযোগে সমস্যা — আবার চেষ্টা করুন।';
+  return m ? ('কিছু সমস্যা হয়েছে: ' + m) : 'কিছু সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+}
+function canWrite() { return me && (me.role === 'super_admin' || me.role === 'admin'); }
+function logAction(action, target) {
+  if (!me) return;
+  sb.from('audit_logs').insert({ actor: me.id, action: action, target: target || null })
+    .then(function () {}, function () {});
+}
+
+/* ---------- লগইন / সেশন ---------- */
+function showLogin() { $('loginView').style.display = 'flex'; $('appView').style.display = 'none'; }
+
+$('loginForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  showErr($('loginErr'), '');
+  $('liBtn').disabled = true; $('liBtn').textContent = 'অপেক্ষা করুন…';
+  sb.auth.signInWithPassword({ email: $('liEmail').value.trim(), password: $('liPass').value })
+    .then(function (res) {
+      $('liBtn').disabled = false; $('liBtn').textContent = 'প্রবেশ করুন';
+      if (res.error) { showErr($('loginErr'), friendlyErr(res.error)); return; }
+      enterPanel(res.data.user);
+    }, function (e) {
+      $('liBtn').disabled = false; $('liBtn').textContent = 'প্রবেশ করুন';
+      showErr($('loginErr'), friendlyErr(e));
+    });
+});
+
+function enterPanel(user) {
+  if (!user) { showLogin(); return; }
+  sb.from('profiles').select('*').eq('id', user.id).single()
+    .then(function (res) {
+      if (res.error || !res.data) {
+        showErr($('loginErr'), 'আপনার প্রোফাইল পাওয়া যায়নি।');
+        sb.auth.signOut(); showLogin(); return;
+      }
+      var prof = res.data;
+      if (STAFF.indexOf(prof.role) === -1) {
+        showErr($('loginErr'), 'আপনার অ্যাক্সেস নেই — এই প্যানেল শুধু অ্যাডমিনদের জন্য।');
+        sb.auth.signOut(); showLogin(); return;
+      }
+      me = prof;
+      $('loginView').style.display = 'none';
+      $('appView').style.display = 'flex';
+      $('adminName').textContent = prof.display_name || prof.email;
+      $('adminRole').textContent = ROLE_BN[prof.role] || prof.role;
+      nav('dashboard');
+    }, function (e) {
+      showErr($('loginErr'), friendlyErr(e));
+      showLogin();
+    });
+}
+
+$('logoutBtn').addEventListener('click', function () {
+  sb.auth.signOut().then(function () { me = null; showLogin(); });
+});
+
+/* ---------- নেভিগেশন ---------- */
+var SECTIONS = ['dashboard', 'notices', 'users', 'settings', 'content', 'broadcast'];
+function sendBroadcast() {
+  var ta = $('bcText'); var st = $('bcStatus');
+  var body = (ta.value || '').trim();
+  if (!body) { toast('আগে বার্তা লিখুন', true); return; }
+  if (!me || !me.id) { toast('আবার লগইন করুন', true); return; }
+  var btn = $('bcSend'); btn.disabled = true; st.textContent = 'পাঠানো হচ্ছে…';
+  sb.from('profiles').select('id').then(function (r) {
+    if (r.error || !r.data) { st.textContent = ''; btn.disabled = false; toast('ব্যবহারকারীর তালিকা পাওয়া যায়নি', true); return; }
+    var rows = r.data.map(function (p) { return { user_id: p.id, actor_id: me.id, kind: 'admin', body: body }; });
+    var chunks = []; for (var i = 0; i < rows.length; i += 200) chunks.push(rows.slice(i, i + 200));
+    var done = 0;
+    (function next() {
+      if (!chunks.length) { st.textContent = 'মোট ' + done + ' জন ব্যবহারকারীর কাছে পাঠানো হয়েছে।'; ta.value = ''; btn.disabled = false; toast('বিজ্ঞপ্তি পাঠানো হয়েছে'); return; }
+      var c = chunks.shift();
+      sb.from('notifications').insert(c).then(function (res) {
+        if (res.error) { st.textContent = ''; btn.disabled = false; toast('পাঠাতে সমস্যা হয়েছে', true); return; }
+        done += c.length; next();
+      });
+    })();
+  });
+}
+function nav(sec) {
+  SECTIONS.forEach(function (s) { $('sec-' + s).style.display = (s === sec) ? 'block' : 'none'; });
+  var btns = document.querySelectorAll('.navbtn[data-nav]');
+  btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-nav') === sec); });
+  if (sec === 'dashboard') loadDash();
+  if (sec === 'notices') loadNotices();
+  if (sec === 'users') loadUsers();
+  if (sec === 'settings') loadSettings();
+  if (sec === 'content') loadContent();
+}
+document.querySelectorAll('.navbtn[data-nav]').forEach(function (b) {
+  b.addEventListener('click', function () { nav(b.getAttribute('data-nav')); });
+});
+
+/* ---------- ড্যাশবোর্ড ---------- */
+function countInto(elId, promise) {
+  promise.then(function (res) {
+    $(elId).textContent = (res.error || res.count == null) ? '—' : Number(res.count).toLocaleString('bn-BD');
+  }, function () { $(elId).textContent = '—'; });
+}
+function loadDash() {
+  if (!me) return;
+  $('dashName').textContent = me.display_name || me.email;
+  $('dashRoleLine').textContent = 'আপনার ভূমিকা: ' + (ROLE_BN[me.role] || me.role) + ' · ' + me.email;
+  var since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  countInto('stTotalUsers', sb.from('profiles').select('*', { count: 'exact', head: true }));
+  countInto('stNewUsers', sb.from('profiles').select('*', { count: 'exact', head: true }).gte('created_at', since));
+  countInto('stUserData', sb.from('user_data').select('*', { count: 'exact', head: true }));
+  countInto('stActiveNotices', sb.from('notices').select('*', { count: 'exact', head: true }).eq('active', true));
+}
+
+/* ---------- নোটিশ ---------- */
+function resetNoticeForm() {
+  $('noticeForm').reset();
+  $('nId').value = '';
+  $('nActive').checked = true;
+  $('noticeFormTitle').textContent = 'নতুন নোটিশ';
+  $('nCancelBtn').style.display = 'none';
+  showErr($('noticeErr'), '');
+}
+$('nCancelBtn').addEventListener('click', resetNoticeForm);
+
+function loadNotices() {
+  var w = canWrite();
+  $('nSaveBtn').disabled = !w;
+  $('noticePermNote').textContent = w ? '' : 'মডারেটর শুধু নোটিশ দেখতে পারবেন — তৈরি/বদল/মুছতে অ্যাডমিন লাগবে।';
+  $('noticeList').innerHTML = '<div class="card empty">লোড হচ্ছে…</div>';
+  sb.from('notices').select('*').order('created_at', { ascending: false })
+    .then(function (res) {
+      if (res.error) { $('noticeList').innerHTML = '<div class="card empty">' + esc(friendlyErr(res.error)) + '</div>'; return; }
+      noticeCache = res.data || [];
+      if (!noticeCache.length) { $('noticeList').innerHTML = '<div class="card empty">কোনো নোটিশ নেই।</div>'; return; }
+      $('noticeList').innerHTML = noticeCache.map(function (n) {
+        return '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
+            '<b style="font-size:18px">' + esc(n.title) + '</b>' +
+            '<span>' + (n.active ? '<span class="badge on">সক্রিয়</span>' : '<span class="badge off">বন্ধ</span>') +
+            ' <span class="badge aud">' + esc(AUD_BN[n.audience] || n.audience) + '</span></span>' +
+          '</div>' +
+          '<div style="margin-top:6px;white-space:pre-wrap">' + esc(n.body) + '</div>' +
+          '<div class="note" style="margin-top:8px">তৈরি: ' + bnDate(n.created_at) + '</div>' +
+          (w ? '<div class="rowbtns" style="margin-top:10px">' +
+            '<button class="btn ghost small" data-nedit="' + n.id + '">সম্পাদনা</button>' +
+            '<button class="btn danger small" data-ndel="' + n.id + '">মুছুন</button></div>' : '') +
+          '</div>';
+      }).join('');
+      $('noticeList').querySelectorAll('[data-nedit]').forEach(function (b) {
+        b.addEventListener('click', function () { editNotice(b.getAttribute('data-nedit')); });
+      });
+      $('noticeList').querySelectorAll('[data-ndel]').forEach(function (b) {
+        b.addEventListener('click', function () { delNotice(b.getAttribute('data-ndel')); });
+      });
+    }, function (e) { $('noticeList').innerHTML = '<div class="card empty">' + esc(friendlyErr(e)) + '</div>'; });
+}
+
+function editNotice(id) {
+  var n = noticeCache.filter(function (x) { return x.id === id; })[0];
+  if (!n) return;
+  $('nId').value = n.id;
+  $('nTitle').value = n.title || '';
+  $('nBody').value = n.body || '';
+  $('nAudience').value = n.audience || 'all';
+  $('nActive').checked = !!n.active;
+  $('noticeFormTitle').textContent = 'নোটিশ সম্পাদনা';
+  $('nCancelBtn').style.display = 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('noticeForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  showErr($('noticeErr'), '');
+  var row = {
+    title: $('nTitle').value.trim(),
+    body: $('nBody').value.trim(),
+    audience: $('nAudience').value,
+    active: $('nActive').checked
+  };
+  if (!row.title || !row.body) { showErr($('noticeErr'), 'শিরোনাম ও বিবরণ দুটোই লিখুন।'); return; }
+  var id = $('nId').value;
+  var q = id
+    ? sb.from('notices').update(row).eq('id', id)
+    : sb.from('notices').insert(Object.assign({ created_by: me.id }, row));
+  q.then(function (res) {
+    if (res.error) { showErr($('noticeErr'), friendlyErr(res.error)); return; }
+    logAction(id ? 'notice_update' : 'notice_create', id || row.title);
+    toast(id ? 'নোটিশ হালনাগাদ হয়েছে' : 'নতুন নোটিশ তৈরি হয়েছে');
+    resetNoticeForm();
+    loadNotices();
+  }, function (e) { showErr($('noticeErr'), friendlyErr(e)); });
+});
+
+function delNotice(id) {
+  var n = noticeCache.filter(function (x) { return x.id === id; })[0];
+  if (!window.confirm('এই নোটিশটি মুছে ফেলবেন? "' + (n ? n.title : '') + '"')) return;
+  sb.from('notices').delete().eq('id', id).then(function (res) {
+    if (res.error) { toast(friendlyErr(res.error), true); return; }
+    logAction('notice_delete', id);
+    toast('নোটিশ মোছা হয়েছে');
+    if ($('nId').value === id) resetNoticeForm();
+    loadNotices();
+  }, function (e) { toast(friendlyErr(e), true); });
+}
+
+/* ---------- ব্যবহারকারী ---------- */
+function loadUsers() {
+  var isSuper = me && me.role === 'super_admin';
+  $('usersNote').textContent = isSuper
+    ? 'ভূমিকা ও অবস্থা বদলাতে পাশের তালিকা থেকে বেছে নিন। নিজের ভূমিকা এখান থেকে বদলানো যাবে না।'
+    : 'শুধু সুপার অ্যাডমিন ভূমিকা ও অবস্থা বদলাতে পারবেন — আপনি শুধু তালিকা দেখতে পারবেন।';
+  $('usersBody').innerHTML = '<tr><td colspan="5" class="empty">লোড হচ্ছে…</td></tr>';
+  sb.from('profiles').select('*').order('created_at', { ascending: false })
+    .then(function (res) {
+      if (res.error) { $('usersBody').innerHTML = '<tr><td colspan="5" class="empty">' + esc(friendlyErr(res.error)) + '</td></tr>'; return; }
+      var rows = res.data || [];
+      if (!rows.length) { $('usersBody').innerHTML = '<tr><td colspan="5" class="empty">কোনো ব্যবহারকারী নেই।</td></tr>'; return; }
+      $('usersBody').innerHTML = rows.map(function (p) {
+        var own = me && p.id === me.id;
+        var roleOpts = ['user', 'moderator', 'admin', 'super_admin'].map(function (r) {
+          return '<option value="' + r + '"' + (p.role === r ? ' selected' : '') + '>' + ROLE_BN[r] + '</option>';
+        }).join('');
+        var stOpts = ['active', 'deactivated'].map(function (s) {
+          return '<option value="' + s + '"' + (p.status === s ? ' selected' : '') + '>' + STATUS_BN[s] + '</option>';
+        }).join('');
+        return '<tr>' +
+          '<td>' + esc(p.display_name || '—') + (own ? ' <span class="badge aud">আপনি</span>' : '') + '</td>' +
+          '<td>' + esc(p.email) + '</td>' +
+          '<td><select class="mini" data-urole="' + p.id + '"' + ((!isSuper || own) ? ' disabled' : '') + '>' + roleOpts + '</select></td>' +
+          '<td><select class="mini" data-ustatus="' + p.id + '"' + (!isSuper ? ' disabled' : '') + '>' + stOpts + '</select></td>' +
+          '<td>' + bnDate(p.created_at) + '</td></tr>';
+      }).join('');
+      $('usersBody').querySelectorAll('[data-urole]').forEach(function (sel) {
+        sel.addEventListener('change', function () { updateProfile(sel.getAttribute('data-urole'), { role: sel.value }, 'ভূমিকা'); });
+      });
+      $('usersBody').querySelectorAll('[data-ustatus]').forEach(function (sel) {
+        sel.addEventListener('change', function () { updateProfile(sel.getAttribute('data-ustatus'), { status: sel.value }, 'অবস্থা'); });
+      });
+    }, function (e) { $('usersBody').innerHTML = '<tr><td colspan="5" class="empty">' + esc(friendlyErr(e)) + '</td></tr>'; });
+}
+
+function updateProfile(id, patch, label) {
+  sb.from('profiles').update(patch).eq('id', id).then(function (res) {
+    if (res.error) { toast(friendlyErr(res.error), true); loadUsers(); return; }
+    logAction('profile_' + Object.keys(patch)[0], id);
+    toast(label + ' হালনাগাদ হয়েছে');
+    if (me && id === me.id && patch.role) me.role = patch.role;
+  }, function (e) { toast(friendlyErr(e), true); loadUsers(); });
+}
+
+/* ---------- অ্যাপ সেটিংস ---------- */
+var settingsCache = {};
+
+function loadSettings() {
+  var isSuper = me && me.role === 'super_admin';
+  $('settingsNote').textContent = isSuper
+    ? 'সেটিংস বদলে "সংরক্ষণ করুন" চাপলেই অ্যাপে কার্যকর হবে।'
+    : 'শুধু সুপার অ্যাডমিন সেটিংস বদলাতে পারবেন — আপনি শুধু দেখতে পারবেন।';
+  $('settingsWrap').innerHTML = '<div class="card empty">লোড হচ্ছে…</div>';
+  sb.from('app_settings').select('*').order('key')
+    .then(function (res) {
+      if (res.error) { $('settingsWrap').innerHTML = '<div class="card empty">' + esc(friendlyErr(res.error)) + '</div>'; return; }
+      var rows = res.data || [];
+      settingsCache = {};
+      rows.forEach(function (r) { settingsCache[r.key] = r.value; });
+      if (!rows.length) { $('settingsWrap').innerHTML = '<div class="card empty">কোনো সেটিংস নেই।</div>'; return; }
+      $('settingsWrap').innerHTML = rows.map(function (r) { return settingsCardHtml(r, isSuper); }).join('');
+      rows.forEach(function (r) {
+        var btn = $('setSave-' + cssId(r.key));
+        if (btn) btn.addEventListener('click', function () { saveSettings(r.key); });
+      });
+    }, function (e) { $('settingsWrap').innerHTML = '<div class="card empty">' + esc(friendlyErr(e)) + '</div>'; });
+}
+
+function cssId(k) { return String(k).replace(/[^a-zA-Z0-9_-]/g, '_'); }
+
+function settingsCardHtml(r, isSuper) {
+  var v = (r.value && typeof r.value === 'object') ? r.value : {};
+  var dis = isSuper ? '' : ' disabled';
+  var body = '';
+  if (r.key === 'app') {
+    body = '<div style="font-size:17px;margin-bottom:4px">' + esc(v.name || 'হিদায়াহ') + '</div>' +
+      '<div class="switchrow"><span>রক্ষণাবেক্ষণ মোড (maintenance)<br><span class="note">চালু থাকলে অ্যাপে রক্ষণাবেক্ষণের বার্তা দেখাবে</span></span>' +
+      '<input type="checkbox" id="set-app-maintenance" style="width:22px;height:22px;accent-color:#e90068"' + (v.maintenance ? ' checked' : '') + dis + '></div>';
+  } else if (r.key === 'features') {
+    var labels = { login: 'লগইন / অ্যাকাউন্ট', notices: 'নোটিশ' };
+    body = Object.keys(v).filter(function (k) { return typeof v[k] === 'boolean'; }).map(function (k) {
+      return '<div class="switchrow"><span>' + esc(labels[k] || k) + '</span>' +
+        '<input type="checkbox" id="set-features-' + cssId(k) + '" data-fkey="' + esc(k) + '" style="width:22px;height:22px;accent-color:#e90068"' + (v[k] ? ' checked' : '') + dis + '></div>';
+    }).join('') || '<div class="empty">কোনো চালু/বন্ধ করার অপশন নেই।</div>';
+  } else {
+    body = '<pre class="raw">' + esc(JSON.stringify(r.value, null, 2)) + '</pre>' +
+      '<div class="note">এই সেটিংসটি এখান থেকে বদলানো যায় না (শুধু দেখার জন্য)।</div>';
+    return '<div class="card"><h3 class="formt">' + esc(r.key) + '</h3>' + body + '</div>';
+  }
+  return '<div class="card"><h3 class="formt">' + esc(r.key) + '</h3>' + body +
+    (isSuper ? '<div style="margin-top:14px"><button class="btn small" id="setSave-' + cssId(r.key) + '">সংরক্ষণ করুন</button></div>' : '') +
+    '</div>';
+}
+
+function saveSettings(key) {
+  var cur = (settingsCache[key] && typeof settingsCache[key] === 'object')
+    ? JSON.parse(JSON.stringify(settingsCache[key])) : {};
+  if (key === 'app') {
+    var m = $('set-app-maintenance');
+    if (m) cur.maintenance = m.checked;
+  } else if (key === 'features') {
+    document.querySelectorAll('[data-fkey]').forEach(function (cb) { cur[cb.getAttribute('data-fkey')] = cb.checked; });
+  }
+  sb.from('app_settings').update({ value: cur, updated_by: me.id }).eq('key', key)
+    .then(function (res) {
+      if (res.error) { toast(friendlyErr(res.error), true); return; }
+      settingsCache[key] = cur;
+      logAction('settings_update', key);
+      toast('সেটিংস সংরক্ষণ হয়েছে');
+    }, function (e) { toast(friendlyErr(e), true); });
+}
+
+/* ---------- কনটেন্ট ---------- */
+function resetContentForm() {
+  $('contentForm').reset();
+  $('cId').value = '';
+  $('cSort').value = 0;
+  $('cPayload').value = '{}';
+  $('cActive').checked = true;
+  $('contentFormTitle').textContent = 'নতুন কনটেন্ট';
+  $('cCancelBtn').style.display = 'none';
+  showErr($('contentErr'), '');
+}
+$('cCancelBtn').addEventListener('click', resetContentForm);
+
+function loadContent() {
+  var w = canWrite();
+  $('cSaveBtn').disabled = !w;
+  $('contentPermNote').textContent = w ? '' : 'মডারেটর শুধু কনটেন্ট দেখতে পারবেন — তৈরি/বদল/মুছতে অ্যাডমিন লাগবে।';
+  $('contentList').innerHTML = '<div class="card empty">লোড হচ্ছে…</div>';
+  sb.from('content_items').select('*').order('sort', { ascending: true }).order('updated_at', { ascending: false })
+    .then(function (res) {
+      if (res.error) { $('contentList').innerHTML = '<div class="card empty">' + esc(friendlyErr(res.error)) + '</div>'; return; }
+      contentCache = res.data || [];
+      if (!contentCache.length) { $('contentList').innerHTML = '<div class="card empty">কোনো কনটেন্ট নেই।</div>'; return; }
+      $('contentList').innerHTML = contentCache.map(function (c) {
+        return '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
+            '<b style="font-size:18px">' + esc(c.kind) + (c.title ? ' — ' + esc(c.title) : '') + '</b>' +
+            '<span>' + (c.active ? '<span class="badge on">সক্রিয়</span>' : '<span class="badge off">বন্ধ</span>') +
+            ' <span class="badge aud">ক্রম: ' + esc(c.sort) + '</span></span>' +
+          '</div>' +
+          '<pre class="raw" style="margin-top:10px">' + esc(JSON.stringify(c.payload, null, 2)) + '</pre>' +
+          (w ? '<div class="rowbtns" style="margin-top:6px">' +
+            '<button class="btn ghost small" data-cedit="' + c.id + '">সম্পাদনা</button>' +
+            '<button class="btn danger small" data-cdel="' + c.id + '">মুছুন</button></div>' : '') +
+          '</div>';
+      }).join('');
+      $('contentList').querySelectorAll('[data-cedit]').forEach(function (b) {
+        b.addEventListener('click', function () { editContent(b.getAttribute('data-cedit')); });
+      });
+      $('contentList').querySelectorAll('[data-cdel]').forEach(function (b) {
+        b.addEventListener('click', function () { delContent(b.getAttribute('data-cdel')); });
+      });
+    }, function (e) { $('contentList').innerHTML = '<div class="card empty">' + esc(friendlyErr(e)) + '</div>'; });
+}
+
+function editContent(id) {
+  var c = contentCache.filter(function (x) { return x.id === id; })[0];
+  if (!c) return;
+  $('cId').value = c.id;
+  $('cKind').value = c.kind || '';
+  $('cTitle').value = c.title || '';
+  $('cSort').value = c.sort == null ? 0 : c.sort;
+  $('cPayload').value = JSON.stringify(c.payload || {}, null, 2);
+  $('cActive').checked = !!c.active;
+  $('contentFormTitle').textContent = 'কনটেন্ট সম্পাদনা';
+  $('cCancelBtn').style.display = 'inline-block';
+  showErr($('contentErr'), '');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('contentForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  showErr($('contentErr'), '');
+  var payload;
+  try { payload = JSON.parse($('cPayload').value || '{}'); }
+  catch (e) { showErr($('contentErr'), 'payload-এ সঠিক JSON লিখুন — ' + e.message); return; }
+  var row = {
+    kind: $('cKind').value.trim(),
+    title: $('cTitle').value.trim() || null,
+    sort: parseInt($('cSort').value, 10) || 0,
+    active: $('cActive').checked,
+    payload: payload,
+    updated_by: me.id
+  };
+  if (!row.kind) { showErr($('contentErr'), 'ধরন (kind) লিখুন।'); return; }
+  var id = $('cId').value;
+  var q = id ? sb.from('content_items').update(row).eq('id', id) : sb.from('content_items').insert(row);
+  q.then(function (res) {
+    if (res.error) { showErr($('contentErr'), friendlyErr(res.error)); return; }
+    logAction(id ? 'content_update' : 'content_create', id || row.kind);
+    toast(id ? 'কনটেন্ট হালনাগাদ হয়েছে' : 'নতুন কনটেন্ট তৈরি হয়েছে');
+    resetContentForm();
+    loadContent();
+  }, function (e) { showErr($('contentErr'), friendlyErr(e)); });
+});
+
+function delContent(id) {
+  var c = contentCache.filter(function (x) { return x.id === id; })[0];
+  if (!window.confirm('এই কনটেন্টটি মুছে ফেলবেন? "' + (c ? c.kind : '') + '"')) return;
+  sb.from('content_items').delete().eq('id', id).then(function (res) {
+    if (res.error) { toast(friendlyErr(res.error), true); return; }
+    logAction('content_delete', id);
+    toast('কনটেন্ট মোছা হয়েছে');
+    if ($('cId').value === id) resetContentForm();
+    loadContent();
+  }, function (e) { toast(friendlyErr(e), true); });
+}
+
+/* ---------- শুরু: আগের সেশন থাকলে সরাসরি ভূমিকা যাচাই ---------- */
+sb.auth.getSession().then(function (res) {
+  var session = res && res.data ? res.data.session : null;
+  if (session && session.user) enterPanel(session.user);
+  else showLogin();
+}, function () { showLogin(); });
+</script>
+</body>
+</html>
