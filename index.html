@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- হিদায়াহ (HIDAYAH) — v3.44 -->
+<!-- হিদায়াহ (HIDAYAH) — v3.43 -->
 <html lang="bn">
 <head>
 <meta charset="utf-8">
@@ -662,19 +662,12 @@ html[data-dark="1"] footer{color:#8a8a8a}
    <div class="ckbn" id="topBnDate"></div>
   </div>
  </div>
-<div class="herox" id="heroX">
-  <span class="hxstar" style="left:12%;top:15%;width:3px;height:3px"></span><span class="hxstar" style="left:31%;top:8%;width:2px;height:2px"></span><span class="hxstar" style="left:56%;top:12%;width:2.5px;height:2.5px"></span><span class="hxstar" style="left:71%;top:6%;width:2px;height:2px"></span>
-  <div class="hxmoon"></div><div class="hxcloud"></div>
-  <svg class="hxsun" viewBox="0 0 54 54"><g stroke="#ffd76e" stroke-width="3.4" stroke-linecap="round"><line x1="27" y1="2" x2="27" y2="9"/><line x1="27" y1="45" x2="27" y2="52"/><line x1="2" y1="27" x2="9" y2="27"/><line x1="45" y1="27" x2="52" y2="27"/><line x1="9" y1="9" x2="14" y2="14"/><line x1="40" y1="40" x2="45" y2="45"/><line x1="45" y1="9" x2="40" y2="14"/><line x1="14" y1="40" x2="9" y2="45"/></g><circle cx="27" cy="27" r="11" fill="#ffd76e"/></svg>
-  <svg class="hxarc" viewBox="0 0 300 158"><path d="M25,150 A125,125 0 0 1 275,150" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="17" stroke-linecap="round"/><path id="hxArcFg" d="M25,150 A125,125 0 0 1 275,150" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
-  <div class="hxcenter"><div class="hxname" id="hxName">&#8230;</div><div class="hxsub">&#x9B6;&#x9C7;&#x9B7; &#x9B9;&#x9A4;&#x9C7; &#x9AC;&#x9BE;&#x9AE;&#x9BF;</div><div class="hxcount" id="hxCount">--:--:--</div></div>
-  <div class="hxpills">
-   <div class="hxpill l"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="ell" id="hxCity">&#x9A2;&#x9BE;&#x995;&#x9BE;</span></div>
-   <div class="hxpill r"><span style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V3"/><path d="M9.5 5.5L12 3l2.5 2.5"/><path d="M5 18a7 7 0 0 1 14 0"/><line x1="3" y1="21" x2="21" y2="21"/></svg>&#x9B8;&#x9C2;&#x9B0;&#x9CD;&#x9AF;&#x9CB;&#x9A6;&#x9AF;&#x9BC;: <b id="hxSr">&#8211;</b></span><span class="hxdiv"></span><span style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5"/><path d="M9.5 5.5L12 8l2.5-2.5"/><path d="M5 18a7 7 0 0 1 14 0"/><line x1="3" y1="21" x2="21" y2="21"/></svg>&#x9B8;&#x9C2;&#x9B0;&#x9CD;&#x9AF;&#x9BE;&#x9B8;&#x9CD;&#x9A4;: <b id="hxSs">&#8211;</b></span></div>
-  </div>
+ <div class="creatorstrip">
+  <div class="stripmain" onclick="showView('tasbih')"><span class="greettxt" data-lng="greet">আসসালামু আলাইকুম!</span><span class="stripdhikr" id="stripDhikr"></span></div>
+  <button class="cspill" onclick="showView('prayer')"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#1d4ed8" d="M12 21.4S5.4 15.9 5.4 10.6a6.6 6.6 0 0 1 13.2 0c0 5.3-6.6 10.8-6.6 10.8z"/><circle cx="12" cy="10.5" r="2.5" fill="#ffffff"/></svg><span id="stripCity">ঢাকা</span> ▾</button>
  </div>
-<div class="card hplist"><div id="homePrayerRows"></div><div class="praybar"><button onclick="showView('settings')"><svg class="ic"><use href="#i-bell"/></svg> অ্যালার্ম</button><span class="psep"></span><button onclick="showView('prayer');setTimeout(function(){var m=document.getElementById('mcalCard');if(m)m.scrollIntoView({behavior:'smooth'})},350)"><svg class="ic"><use href="#i-cal"/></svg> ক্যালেন্ডার</button></div></div>
-<div class="card waqt2 night oldhero" id="waqtCard"><div class="sky sky-night"><span class="stars"></span><svg class="moondec" viewBox="0 0 24 24"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2Z" fill="#ffe9a8"/></svg></div><div class="sky sky-day"><span class="sundec"></span><span class="cloud c1"></span><span class="cloud c2"></span></div><div class="archframe"></div><svg class="hero-sil" viewBox="0 0 400 64" preserveAspectRatio="none"><path d="M0,64 L0,44 L26,44 L26,26 L30,26 L30,44 L58,44 C58,30 74,30 74,44 L118,44 C118,24 134,16 150,7 C166,16 182,24 182,44 L226,44 C226,30 242,30 242,44 L270,44 L270,26 L274,26 L274,44 L400,44 L400,64 Z" fill="rgba(0,0,0,0.12)"/><circle cx="150" cy="4" r="2.5" fill="rgba(0,0,0,0.12)"/><circle cx="28" cy="22" r="2" fill="rgba(0,0,0,0.12)"/><circle cx="272" cy="22" r="2" fill="rgba(0,0,0,0.12)"/></svg>
+ <img class="feedbanner" src="feed-banner.jpg" alt="নতুন আপডেট: হিদায়াহ ফিড" onclick="showView('feed')">
+ <div class="card waqt2 night" id="waqtCard"><div class="sky sky-night"><span class="stars"></span><svg class="moondec" viewBox="0 0 24 24"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2Z" fill="#ffe9a8"/></svg></div><div class="sky sky-day"><span class="sundec"></span><span class="cloud c1"></span><span class="cloud c2"></span></div><div class="archframe"></div><svg class="hero-sil" viewBox="0 0 400 64" preserveAspectRatio="none"><path d="M0,64 L0,44 L26,44 L26,26 L30,26 L30,44 L58,44 C58,30 74,30 74,44 L118,44 C118,24 134,16 150,7 C166,16 182,24 182,44 L226,44 C226,30 242,30 242,44 L270,44 L270,26 L274,26 L274,44 L400,44 L400,64 Z" fill="rgba(0,0,0,0.12)"/><circle cx="150" cy="4" r="2.5" fill="rgba(0,0,0,0.12)"/><circle cx="28" cy="22" r="2" fill="rgba(0,0,0,0.12)"/><circle cx="272" cy="22" r="2" fill="rgba(0,0,0,0.12)"/></svg>
   <div class="waqt2-top">
    <div>
     <small data-lng="curWaqt">বর্তমান ওয়াক্ত</small>
@@ -697,11 +690,53 @@ html[data-dark="1"] footer{color:#8a8a8a}
   </div>
   <div class="prog"><i id="waqtProg"></i></div>
  </div>
-<div class="card daily-card"><div class="row"><b id="amalCardTxt">আজকের আমল</b></div><div class="aheadline" id="amalHead">অল্প আমলই হোক, কিন্তু নিয়মিত হোক</div><div class="aorn"><i></i><b>◆</b><i></i></div><small class="muted" id="amalCardSub"></small><div class="amalrings" id="amalRingRow"></div><button class="abtn" onclick="showView('amal')">আমল শুরু করি →</button></div>
+ <div class="qa-row">
+  <button class="qa" onclick="showView('qibla')"><span class="qa-ic" style="background:#e3f2fd;color:#1565c0"><svg class="ic"><use href="#i-compass"/></svg></span><span data-lng="qaQibla">কিবলা কম্পাস</span></button>
+  <button class="qa" onclick="showView('dua')"><span class="qa-ic" style="background:#f3e8fd;color:#7b1fa2"><svg class="ic"><use href="#i-dua"/></svg></span><span data-lng="qaDua">মাসনুন দোয়া</span></button>
+  <button class="qa" onclick="showView('zakat')"><span class="qa-ic" style="background:#e0f2f1;color:#00796b"><svg class="ic"><use href="#i-calc"/></svg></span><span data-lng="qaZakat">যাকাত ক্যালকুলেটর</span></button>
+  <button class="qa" onclick="window.open('https://www.google.com/maps/search/mosque+near+me','_blank')"><span class="qa-ic" style="background:#e9f7f2;color:#08745e"><svg class="ic"><use href="#i-mosque"/></svg></span><span data-lng="qaMosque">নিকটস্থ মসজিদ</span></button>
+ </div>
+ <div class="locrow"><span>📍 <span id="cityLabel">ঢাকা, বাংলাদেশ</span></span><button class="linkbtn" onclick="showView('prayer')">ক্যালেন্ডার/সময়সূচি ›</button></div>
+ <div class="chips" id="prayerGrid"></div>
+ <div class="fastrow" onclick="showView('calendar')"><svg class="ic"><use href="#i-moon"/></svg><div><b id="fastTitle">সোমবার ও বৃহস্পতিবারের সুন্নত রোজা</b><small>সোমবার ও বৃহস্পতিবার রোজা রাখা সুন্নাহ · বিস্তারিত দেখুন</small></div><span class="arrow">›</span></div>
+ <div class="card" id="friCard" style="display:none;background:linear-gradient(120deg,#7c2d52,#b03060);color:#fff"><b>জুমার বিশেষ আমল</b><p style="margin:6px 0 10px">আজ শুক্রবার — সূরা কাহফ তিলাওয়াত করুন, বেশি বেশি দরুদ পড়ুন।</p><button class="smallbtn" style="background:#fff;color:#a1244f" onclick="openSurah(18)">সূরা কাহফ পড়ুন ›</button></div>
+ <div class="card daily-card" onclick="showView('hadith')">
+  <div class="row"><b data-lng="todayHadith">আজকের হাদিস</b><span class="tag" id="dailySrc"></span></div>
+  <p id="dailyText" style="margin:8px 0 4px"></p>
+  <small class="muted" id="dailyTitle"></small>
+  <div class="hdbtns"><button class="hdbtn" onclick="copyHadith(event)">কপি</button><button class="hdbtn" onclick="shareHadith(event)">শেয়ার</button></div>
+ </div>
+ <div class="card" onclick="showView('amal')" style="cursor:pointer">
+ <div class="row"><b data-lng="todayAmal">আজকের আমল</b><span class="tag" id="amalHomeTxt">০/১০ সম্পন্ন</span></div>
+ <div class="prog" style="margin-top:9px"><i id="amalHomeBar" style="background:linear-gradient(90deg,#22c55e,#86efac)"></i></div>
+ <small class="muted" id="amalHomeSub">আজকের আমলগুলো সম্পন্ন করুন</small>
+</div>
+<div class="card daily-card" style="border-left-color:#22c55e">
+ <div class="row"><b data-lng="todaySunnah">আজকের সুন্নাহ</b><span class="tag" id="sunSrc"></span></div>
+ <p id="sunText" style="margin:8px 0 2px"></p>
+</div>
 <div class="ask"><input id="askInput" placeholder="সূরা, দোয়া বা হাদিস খুঁজুন..."><button class="sendbtn" onclick="searchAsk()">➤</button></div>
-<div id="askResults"></div>
-<div class="section-title" data-lng="quickAccess">দ্রুত অ্যাক্সেস <span>সব ফিচার</span></div>
-<div class="quick">
+ <div id="askResults"></div>
+<div class="card"><div class="section-title" style="margin-top:0">নামাজের নিষিদ্ধ সময় <span>আজ</span></div><div class="forbSlot"><p class="muted">সময় লোড হলে দেখা যাবে।</p></div></div>
+ <div class="card stripband">
+  <div class="sistrip">
+   <div><b class="nxSehri">—</b><span>পরবর্তী সাহরি</span></div>
+   <div><b class="nxIftar">—</b><span>পরবর্তী ইফতার</span></div>
+   <div><b class="sehriLeft">—</b><span>সাহরির বাকি</span></div>
+  </div>
+ </div>
+ <div class="card ramcard">
+  <div class="section-title" style="margin-top:0;color:#fff">রমযান ১৪৪৮ : কাউন্টডাউন</div>
+  <div class="ramgrid">
+   <div><b class="rmD">—</b><span>দিন</span></div>
+   <div><b class="rmH">—</b><span>ঘণ্টা</span></div>
+   <div><b class="rmM">—</b><span>মিনিট</span></div>
+   <div><b class="rmS">—</b><span>সেকেন্ড</span></div>
+  </div>
+  <p class="ramnote">চাঁদ দেখার ওপর নির্ভর করে তারিখ এক দিন এদিক-সেদিক হতে পারে।</p>
+ </div>
+ <div class="section-title" data-lng="quickAccess">দ্রুত অ্যাক্সেস <span>সব ফিচার</span></div>
+ <div class="quick">
   <button onclick="showView('quran')"><span class="ico"><svg class="ic"><use href="#i-quran"/></svg></span><b>আল-কুরআন</b><small>তিলাওয়াত ও অর্থ</small><span class="go">পড়ুন ›</span></button>
   <button onclick="showView('dua')"><span class="ico"><svg class="ic"><use href="#i-dua"/></svg></span><b>দোয়া ও যিকির</b><small>বইসহ সব দোয়া</small><span class="go">পড়ুন ›</span></button>
   <button onclick="showView('hadith')"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span><b>হাদিস</b><small>নির্বাচিত হাদিস</small><span class="go">দেখুন ›</span></button>
@@ -712,53 +747,7 @@ html[data-dark="1"] footer{color:#8a8a8a}
   <button onclick="window.open('https://www.google.com/maps/search/%E0%A6%AE%E0%A6%B8%E0%A6%9C%E0%A6%BF%E0%A6%A6','_blank')"><span class="ico"><svg class="ic"><use href="#i-pin"/></svg></span><b>কাছের মসজিদ</b><small>মসজিদ খুঁজুন</small><span class="go">দেখুন ›</span></button>
   <button onclick="showView('about')"><span class="ico"><svg class="ic"><use href="#i-user"/></svg></span><b>আমাদের সম্পর্কে</b><small>আমাদের পরিচিতি</small><span class="go">দেখুন ›</span></button>
  </div>
-<div class="card"><div class="section-title" style="margin-top:0">নামাজের নিষিদ্ধ সময় <span>আজ</span></div><div class="forbSlot"><p class="muted">সময় লোড হলে দেখা যাবে।</p></div></div>
-<div class="card"><div class="row"><b>নফল নামাজের সময়</b></div><div class="naflSlot" style="margin-top:6px"></div></div>
-<div class="card stripband">
-  <div class="sistrip">
-   <div><b class="nxSehri">—</b><span>পরবর্তী সাহরি</span></div>
-   <div><b class="nxIftar">—</b><span>পরবর্তী ইফতার</span></div>
-   <div><b class="sehriLeft">—</b><span>সাহরির বাকি</span></div>
-  </div>
- </div>
-<div class="card ramcard">
-  <div class="section-title" style="margin-top:0;color:#fff">রমযান ১৪৪৮ : কাউন্টডাউন</div>
-  <div class="ramgrid">
-   <div><b class="rmD">—</b><span>দিন</span></div>
-   <div><b class="rmH">—</b><span>ঘণ্টা</span></div>
-   <div><b class="rmM">—</b><span>মিনিট</span></div>
-   <div><b class="rmS">—</b><span>সেকেন্ড</span></div>
-  </div>
-  <p class="ramnote">চাঁদ দেখার ওপর নির্ভর করে তারিখ এক দিন এদিক-সেদিক হতে পারে।</p>
- </div>
-<div class="fastrow" onclick="showView('calendar')"><svg class="ic"><use href="#i-moon"/></svg><div><b id="fastTitle">সোমবার ও বৃহস্পতিবারের সুন্নত রোজা</b><small>সোমবার ও বৃহস্পতিবার রোজা রাখা সুন্নাহ · বিস্তারিত দেখুন</small></div><span class="arrow">›</span></div>
-<div class="card" id="friCard" style="display:none;background:linear-gradient(120deg,#7c2d52,#b03060);color:#fff"><b>জুমার বিশেষ আমল</b><p style="margin:6px 0 10px">আজ শুক্রবার — সূরা কাহফ তিলাওয়াত করুন, বেশি বেশি দরুদ পড়ুন।</p><button class="smallbtn" style="background:#fff;color:#a1244f" onclick="openSurah(18)">সূরা কাহফ পড়ুন ›</button></div>
-<div class="card daily-card" onclick="showView('hadith')">
-  <div class="row"><b data-lng="todayHadith">আজকের হাদিস</b><span class="tag" id="dailySrc"></span></div>
-  <p id="dailyText" style="margin:8px 0 4px"></p>
-  <small class="muted" id="dailyTitle"></small>
-  <div class="hdbtns"><button class="hdbtn" onclick="copyHadith(event)">কপি</button><button class="hdbtn" onclick="shareHadith(event)">শেয়ার</button></div>
- </div>
-<div class="card" id="momentDua"></div>
-<div class="card daily-card" style="border-left-color:#22c55e">
- <div class="row"><b data-lng="todaySunnah">আজকের সুন্নাহ</b><span class="tag" id="sunSrc"></span></div>
- <p id="sunText" style="margin:8px 0 2px"></p>
-</div>
-<div class="card sharecard"><div class="big">হিদায়াহ ছড়িয়ে দিন</div><p class="muted" style="font-size:14px;line-height:1.75;margin:8px 0 2px">আপনার একটি শেয়ারে কেউ হয়তো প্রতিদিনের নামাজের সময়, কুরআন আর দোয়ার সঙ্গী পেয়ে যাবেন — ইনশাআল্লাহ, এটাও সদকায়ে জারিয়া।</p><button class="abtn" onclick="shareApp()">শেয়ার করুন</button></div>
-<div class="notice" style="margin-top:13px">নামাজের সময় Aladhan সেবা থেকে শহর অনুযায়ী সরাসরি নেওয়া হয় (আসর: হানাফি মাজহাব)। অফলাইনে থাকলে সর্বশেষ সংরক্ষিত সময় দেখানো হয়।</div>
-<div class="creatorstrip">
-  <div class="stripmain" onclick="showView('tasbih')"><span class="greettxt" data-lng="greet">আসসালামু আলাইকুম!</span><span class="stripdhikr" id="stripDhikr"></span></div>
-  <button class="cspill" onclick="showView('prayer')"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#1d4ed8" d="M12 21.4S5.4 15.9 5.4 10.6a6.6 6.6 0 0 1 13.2 0c0 5.3-6.6 10.8-6.6 10.8z"/><circle cx="12" cy="10.5" r="2.5" fill="#ffffff"/></svg><span id="stripCity">ঢাকা</span> ▾</button>
- </div>
-<img class="feedbanner" src="feed-banner.jpg" alt="নতুন আপডেট: হিদায়াহ ফিড" onclick="showView('feed')">
-<div class="qa-row">
-  <button class="qa" onclick="showView('qibla')"><span class="qa-ic" style="background:#e3f2fd;color:#1565c0"><svg class="ic"><use href="#i-compass"/></svg></span><span data-lng="qaQibla">কিবলা কম্পাস</span></button>
-  <button class="qa" onclick="showView('dua')"><span class="qa-ic" style="background:#f3e8fd;color:#7b1fa2"><svg class="ic"><use href="#i-dua"/></svg></span><span data-lng="qaDua">মাসনুন দোয়া</span></button>
-  <button class="qa" onclick="showView('zakat')"><span class="qa-ic" style="background:#e0f2f1;color:#00796b"><svg class="ic"><use href="#i-calc"/></svg></span><span data-lng="qaZakat">যাকাত ক্যালকুলেটর</span></button>
-  <button class="qa" onclick="window.open('https://www.google.com/maps/search/mosque+near+me','_blank')"><span class="qa-ic" style="background:#e9f7f2;color:#08745e"><svg class="ic"><use href="#i-mosque"/></svg></span><span data-lng="qaMosque">নিকটস্থ মসজিদ</span></button>
- </div>
-<div class="locrow"><span>📍 <span id="cityLabel">ঢাকা, বাংলাদেশ</span></span><button class="linkbtn" onclick="showView('prayer')">ক্যালেন্ডার/সময়সূচি ›</button></div>
-<div class="chips" id="prayerGrid"></div>
+ <div class="notice" style="margin-top:13px">নামাজের সময় Aladhan সেবা থেকে শহর অনুযায়ী সরাসরি নেওয়া হয় (আসর: হানাফি মাজহাব)। অফলাইনে থাকলে সর্বশেষ সংরক্ষিত সময় দেখানো হয়।</div>
 </section>
 
 <section class="view" id="hub">
@@ -1084,7 +1073,7 @@ html[data-dark="1"] footer{color:#8a8a8a}
   <div class="setting-row row"><span class="set-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><button class="outline" style="flex:1" data-lng="btnShare" onclick="shareApp()">শেয়ার করুন</button></div>
   <div class="setting-row row" id="installBtnRow" style="display:none"><span class="set-ic"><svg class="ic"><use href="#i-check"/></svg></span><button class="outline" style="flex:1" data-lng="btnInstall" onclick="installApp()">অ্যাপ ইনস্টল করুন</button></div>
  </div>
- <div class="card" style="text-align:center"><img id="setLogo" alt="হিদায়াহ লোগো" style="width:84px;height:84px;border-radius:20px"><h2 style="color:var(--pink);margin:8px 0">হিদায়াহ</h2><small class="muted" data-lng="verLine">সংস্করণ ৩.৪৫ (প্রফেশনাল) · বাংলাদেশ</small></div>
+ <div class="card" style="text-align:center"><img id="setLogo" alt="হিদায়াহ লোগো" style="width:84px;height:84px;border-radius:20px"><h2 style="color:var(--pink);margin:8px 0">হিদায়াহ</h2><small class="muted" data-lng="verLine">সংস্করণ ৩.৪৩ (প্রফেশনাল) · বাংলাদেশ</small></div>
 </section>
 <footer>হিদায়াহ · আপনার প্রতিদিনের ইসলামিক সঙ্গী</footer>
 
@@ -1334,7 +1323,7 @@ function setTheme(v){const root=document.documentElement.style;if(v==='green'){r
 function setDark(on){var h=document.documentElement;if(on){h.setAttribute('data-dark','1')}else{h.removeAttribute('data-dark')}try{localStorage.setItem('hidayah-dark',on?'1':'0')}catch(e){}var dt=document.getElementById('darkToggle');if(dt)dt.checked=!!on}
 function setFontSize(v){document.body.style.fontSize=v;try{localStorage.setItem('hidayah-font',v)}catch(e){}}
 var curLang='bn';
-var LNG={bn:{navHome:'হোম',navFeed:'ফিড',navMore:'আরও',navQuran:'কুরআন',navTasbih:'তাসবিহ',navSettings:'সেটিংস',brandSub:'আপনার প্রতিদিনের ইসলামিক সঙ্গী',curWaqt:'বর্তমান ওয়াক্ত',nextPrayer:'পরবর্তী নামাজ',greet:'আসসালামু আলাইকুম!',qaQibla:'কিবলা কম্পাস',qaDua:'মাসনুন দোয়া',qaZakat:'যাকাত ক্যালকুলেটর',qaMosque:'নিকটস্থ মসজিদ',todayHadith:'আজকের হাদিস',todayAmal:'আজকের আমল',todaySunnah:'আজকের সুন্নাহ',quickAccess:'দ্রুত অ্যাক্সেস',setTitle:'সেটিংস ও অ্যাপ পরিচিতি',grpGeneral:'সাধারণ',grpPrayer:'নামাজ ও সময়',grpAccount:'অ্যাকাউন্ট',grpInfo:'তথ্য ও সাহায্য',lblLang:'অ্যাপের ভাষা',optBn:'বাংলা',lblTheme:'থিম',optPink:'গোলাপি · সাদা · গোল্ড',optGreen:'সবুজ · সাদা · গোল্ড',optBlue:'নীল · সাদা · গোল্ড',lblDark:'ডার্ক মোড',lblFontSize:'ফন্ট সাইজ',optNormal:'স্বাভাবিক',optBig:'বড়',optBigger:'আরও বড়',lblBnFont:'বাংলা ফন্ট',lblArFont:'আরবি ফন্ট',lblCity:'শহর',lblAlert:'নামাজের সময় নোটিফিকেশন',lblMadhab:'মাজহাব',valMadhab:'হানাফি',lblMethod:'হিসাব পদ্ধতি',valMethod:'আলআধান · পদ্ধতি ১',lblAccount:'আমার অ্যাকাউন্ট',valOptional:'ঐচ্ছিক',btnAbout:'অ্যাপ সম্পর্কে',btnShare:'শেয়ার করুন',btnInstall:'অ্যাপ ইনস্টল করুন',feedTitle:'ফিড',feedEmpty:'এখনো কোনো পোস্ট নেই — নতুন পোস্ট এলে এখানে দেখা যাবে।',feedBanner:'সম্পূর্ণ ফ্রি • আপনার জানা একটি সুন্দর দোয়া, হাদিস বা দ্বীনি ভাবনা সবার সাথে শেয়ার করুন',feedPlaceholder:'আজকের শেখা একটি ছোট দোয়া বা ভালো কথা লিখুন...',feedPost:'পোস্ট করুন',feedMicro:'আপনার একটি ভালো কথা অন্য কারও আমলের কারণ হতে পারে।',feedLogin:'পোস্ট করতে লগইন করুন — একদম ফ্রি।',feedGoogle:'Google দিয়ে লগইন করুন',feedOrSimple:'নাম + মোবাইল দিয়ে লগইন',badgeBest:'সাপ্তাহিক সেরা পোস্ট',badgeContributor:'নিয়মিত অবদানকারী',badgeOfficial:'অফিসিয়াল',profFollowers:'ফলোয়ার',profFollowing:'ফলোয়িং',profPosts:'পোস্ট',profFollow:'ফলো করুন',profFollowingBtn:'ফলোয়িং',profPostsTitle:'পোস্টসমূহ',profSettings:'সেটিংস',loginTitle:'স্বাগতম!',loginSub:'পোস্ট করতে ও অন্যদের ফলো করতে লগইন করুন।',editProfile:'প্রোফাইল এডিট করুন',profLoc:'এলাকা',profWork:'পেশা',profCover:'কভার ছবি',feedPostBtn:'পোস্ট করুন',notifTitle:'নোটিফিকেশন',notifEmpty:'এখনো কোনো নোটিফিকেশন নেই',notifReact:'আপনার পোস্টে রিঅ্যাকশন দিয়েছেন',notifComment:'আপনার পোস্টে মন্তব্য করেছেন',notifFollow:'আপনাকে ফলো করা শুরু করেছেন',notifLogin:'নোটিফিকেশন দেখতে লগইন করুন',tabFeed:'ফিড',feedWrite:'আপনার কথা সবার সাথে শেয়ার করুন',loginGoogle:'Google দিয়ে লগইন করুন',weeklyBest:'সাপ্তাহিক সেরা পোস্ট',cmtNone:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন',cmtPh:'মন্তব্য লিখুন...',cmtLogin:'লগইন করে মন্তব্য করুন',delTxt:'মুছুন',topicsAll:'সব',copyTxt:'কপি',copiedTxt:'কপি হয়েছে',reportTxt:'রিপোর্ট',reportedTxt:'রিপোর্ট করা হয়েছে',topicPick:'বিষয় (ঐচ্ছিক)',loginBtn:'লগইন করুন',feedEmptyTopic:'এই বিষয়ে এখনো কোনো পোস্ট নেই',newPost:'নতুন পোস্ট',tabPosts:'আমার পোস্ট',tabSaved:'সংরক্ষিত',savedEmpty:'এখনো কিছু সংরক্ষণ করেননি — কোনো পোস্টে সংরক্ষণ বাটনে চাপ দিলে এখানে জমা হবে।',postsEmpty:'এখনো কোনো পোস্ট নেই।',bioHint:'বায়ো যোগ করুন',shareTxt:'শেয়ার',saveTxt:'সংরক্ষণ',savedTxt:'সংরক্ষিত',deleteTxt:'মুছুন',delConfirm:'পোস্টটি মুছে ফেলতে চান?',listFollowers:'ফলোয়ার',listFollowing:'ফলোয়িং',suggestTitle:'আপনার জন্য সাজেস্ট',relNow:'এখনই',relMin:'মিনিট আগে',relHour:'ঘণ্টা আগে',relDay:'দিন আগে',copied:'কপি হয়েছে',commentPh:'মন্তব্য লিখুন...',commentEmpty:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন।',sendTxt:'পাঠান',peopleYou:'তুমি',reactUpokari:'উপকারী',reactLove:'ভালোবাসা',reactDua:'দোয়া',reactMasha:'মাশাআল্লাহ',reactWow:'অবাক',reactDefault:'পছন্দ',dailyDhikr:'আজকের জিকির',verLine:'সংস্করণ ৩.৪৫ (প্রফেশনাল) · বাংলাদেশ'},en:{navHome:'Home',navFeed:'Feed',navMore:'More',navQuran:'Quran',navTasbih:'Tasbih',navSettings:'Settings',brandSub:'Your everyday Islamic companion',curWaqt:'Current Waqt',nextPrayer:'Next Prayer',greet:'Assalamu Alaikum!',qaQibla:'Qibla Compass',qaDua:'Masnun Dua',qaZakat:'Zakat Calculator',qaMosque:'Nearby Mosque',todayHadith:'Hadith of the Day',todayAmal:"Today's Amal",todaySunnah:'Sunnah of the Day',quickAccess:'Quick Access',setTitle:'Settings & About',grpGeneral:'General',grpPrayer:'Prayer & Time',grpAccount:'Account',grpInfo:'Info & Help',lblLang:'App Language',optBn:'Bengali',lblTheme:'Theme',optPink:'Pink · White · Gold',optGreen:'Green · White · Gold',optBlue:'Blue · White · Gold',lblDark:'Dark Mode',lblFontSize:'Font Size',optNormal:'Normal',optBig:'Large',optBigger:'Extra Large',lblBnFont:'Bengali Font',lblArFont:'Arabic Font',lblCity:'City',lblAlert:'Prayer Time Notifications',lblMadhab:'Madhab',valMadhab:'Hanafi',lblMethod:'Calculation Method',valMethod:'Aladhan · Method 1',lblAccount:'My Account',valOptional:'Optional',btnAbout:'About the App',btnShare:'Share',btnInstall:'Install App',feedTitle:'Feed',feedEmpty:'No posts yet — new posts will appear here.',feedBanner:'Completely free - share a beautiful dua, hadith or Islamic thought you know with everyone',feedPlaceholder:'Write a small dua or good word you learned today...',feedPost:'Post',feedMicro:"One good word from you may become the reason for someone else's good deed.",feedLogin:'Log in to post - completely free.',feedGoogle:'Continue with Google',feedOrSimple:'Log in with name + mobile',badgeBest:'Best Post of the Week',badgeContributor:'Regular Contributor',badgeOfficial:'Official',profFollowers:'Followers',profFollowing:'Following',profPosts:'Posts',profFollow:'Follow',profFollowingBtn:'Following',profPostsTitle:'Posts',profSettings:'Settings',loginTitle:'Welcome!',loginSub:'Log in to post and follow others.',editProfile:'Edit Profile',profLoc:'Area',profWork:'Occupation',profCover:'Cover photo',feedPostBtn:'Post',notifTitle:'Notifications',notifEmpty:'No notifications yet',notifReact:'reacted to your post',notifComment:'commented on your post',notifFollow:'started following you',notifLogin:'Log in to see notifications',tabFeed:'Feed',feedWrite:'Share your words with everyone',loginGoogle:'Log in with Google',weeklyBest:'Best post of the week',cmtNone:'No comments yet — write the first one',cmtPh:'Write a comment...',cmtLogin:'Log in to comment',delTxt:'Delete',topicsAll:'All',copyTxt:'Copy',copiedTxt:'Copied',reportTxt:'Report',reportedTxt:'Reported',topicPick:'Topic (optional)',loginBtn:'Log in',feedEmptyTopic:'No posts in this topic yet',newPost:'New Post',tabPosts:'My Posts',tabSaved:'Saved',savedEmpty:'Nothing saved yet - tap Save on any post and it will appear here.',postsEmpty:'No posts yet.',bioHint:'Add a bio',shareTxt:'Share',saveTxt:'Save',savedTxt:'Saved',deleteTxt:'Delete',delConfirm:'Delete this post?',listFollowers:'Followers',listFollowing:'Following',suggestTitle:'Suggested for you',relNow:'Just now',relMin:'min ago',relHour:'hr ago',relDay:'day ago',copied:'Copied',commentPh:'Write a comment...',commentEmpty:'No comments yet - write the first one.',sendTxt:'Send',peopleYou:'You',reactUpokari:'Helpful',reactLove:'Love',reactDua:'Dua',reactMasha:'MashaAllah',reactWow:'Wow',reactDefault:'Like',dailyDhikr:'Daily Dhikr',verLine:'Version 3.44 (Professional) · Bangladesh'}};
+var LNG={bn:{navHome:'হোম',navFeed:'ফিড',navMore:'আরও',navQuran:'কুরআন',navTasbih:'তাসবিহ',navSettings:'সেটিংস',brandSub:'আপনার প্রতিদিনের ইসলামিক সঙ্গী',curWaqt:'বর্তমান ওয়াক্ত',nextPrayer:'পরবর্তী নামাজ',greet:'আসসালামু আলাইকুম!',qaQibla:'কিবলা কম্পাস',qaDua:'মাসনুন দোয়া',qaZakat:'যাকাত ক্যালকুলেটর',qaMosque:'নিকটস্থ মসজিদ',todayHadith:'আজকের হাদিস',todayAmal:'আজকের আমল',todaySunnah:'আজকের সুন্নাহ',quickAccess:'দ্রুত অ্যাক্সেস',setTitle:'সেটিংস ও অ্যাপ পরিচিতি',grpGeneral:'সাধারণ',grpPrayer:'নামাজ ও সময়',grpAccount:'অ্যাকাউন্ট',grpInfo:'তথ্য ও সাহায্য',lblLang:'অ্যাপের ভাষা',optBn:'বাংলা',lblTheme:'থিম',optPink:'গোলাপি · সাদা · গোল্ড',optGreen:'সবুজ · সাদা · গোল্ড',optBlue:'নীল · সাদা · গোল্ড',lblDark:'ডার্ক মোড',lblFontSize:'ফন্ট সাইজ',optNormal:'স্বাভাবিক',optBig:'বড়',optBigger:'আরও বড়',lblBnFont:'বাংলা ফন্ট',lblArFont:'আরবি ফন্ট',lblCity:'শহর',lblAlert:'নামাজের সময় নোটিফিকেশন',lblMadhab:'মাজহাব',valMadhab:'হানাফি',lblMethod:'হিসাব পদ্ধতি',valMethod:'আলআধান · পদ্ধতি ১',lblAccount:'আমার অ্যাকাউন্ট',valOptional:'ঐচ্ছিক',btnAbout:'অ্যাপ সম্পর্কে',btnShare:'শেয়ার করুন',btnInstall:'অ্যাপ ইনস্টল করুন',feedTitle:'ফিড',feedEmpty:'এখনো কোনো পোস্ট নেই — নতুন পোস্ট এলে এখানে দেখা যাবে।',feedBanner:'সম্পূর্ণ ফ্রি • আপনার জানা একটি সুন্দর দোয়া, হাদিস বা দ্বীনি ভাবনা সবার সাথে শেয়ার করুন',feedPlaceholder:'আজকের শেখা একটি ছোট দোয়া বা ভালো কথা লিখুন...',feedPost:'পোস্ট করুন',feedMicro:'আপনার একটি ভালো কথা অন্য কারও আমলের কারণ হতে পারে।',feedLogin:'পোস্ট করতে লগইন করুন — একদম ফ্রি।',feedGoogle:'Google দিয়ে লগইন করুন',feedOrSimple:'নাম + মোবাইল দিয়ে লগইন',badgeBest:'সাপ্তাহিক সেরা পোস্ট',badgeContributor:'নিয়মিত অবদানকারী',badgeOfficial:'অফিসিয়াল',profFollowers:'ফলোয়ার',profFollowing:'ফলোয়িং',profPosts:'পোস্ট',profFollow:'ফলো করুন',profFollowingBtn:'ফলোয়িং',profPostsTitle:'পোস্টসমূহ',profSettings:'সেটিংস',loginTitle:'স্বাগতম!',loginSub:'পোস্ট করতে ও অন্যদের ফলো করতে লগইন করুন।',editProfile:'প্রোফাইল এডিট করুন',profLoc:'এলাকা',profWork:'পেশা',profCover:'কভার ছবি',feedPostBtn:'পোস্ট করুন',notifTitle:'নোটিফিকেশন',notifEmpty:'এখনো কোনো নোটিফিকেশন নেই',notifReact:'আপনার পোস্টে রিঅ্যাকশন দিয়েছেন',notifComment:'আপনার পোস্টে মন্তব্য করেছেন',notifFollow:'আপনাকে ফলো করা শুরু করেছেন',notifLogin:'নোটিফিকেশন দেখতে লগইন করুন',tabFeed:'ফিড',feedWrite:'আপনার কথা সবার সাথে শেয়ার করুন',loginGoogle:'Google দিয়ে লগইন করুন',weeklyBest:'সাপ্তাহিক সেরা পোস্ট',cmtNone:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন',cmtPh:'মন্তব্য লিখুন...',cmtLogin:'লগইন করে মন্তব্য করুন',delTxt:'মুছুন',topicsAll:'সব',copyTxt:'কপি',copiedTxt:'কপি হয়েছে',reportTxt:'রিপোর্ট',reportedTxt:'রিপোর্ট করা হয়েছে',topicPick:'বিষয় (ঐচ্ছিক)',loginBtn:'লগইন করুন',feedEmptyTopic:'এই বিষয়ে এখনো কোনো পোস্ট নেই',newPost:'নতুন পোস্ট',tabPosts:'আমার পোস্ট',tabSaved:'সংরক্ষিত',savedEmpty:'এখনো কিছু সংরক্ষণ করেননি — কোনো পোস্টে সংরক্ষণ বাটনে চাপ দিলে এখানে জমা হবে।',postsEmpty:'এখনো কোনো পোস্ট নেই।',bioHint:'বায়ো যোগ করুন',shareTxt:'শেয়ার',saveTxt:'সংরক্ষণ',savedTxt:'সংরক্ষিত',deleteTxt:'মুছুন',delConfirm:'পোস্টটি মুছে ফেলতে চান?',listFollowers:'ফলোয়ার',listFollowing:'ফলোয়িং',suggestTitle:'আপনার জন্য সাজেস্ট',relNow:'এখনই',relMin:'মিনিট আগে',relHour:'ঘণ্টা আগে',relDay:'দিন আগে',copied:'কপি হয়েছে',commentPh:'মন্তব্য লিখুন...',commentEmpty:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন।',sendTxt:'পাঠান',peopleYou:'তুমি',reactUpokari:'উপকারী',reactLove:'ভালোবাসা',reactDua:'দোয়া',reactMasha:'মাশাআল্লাহ',reactWow:'অবাক',reactDefault:'পছন্দ',dailyDhikr:'আজকের জিকির',verLine:'সংস্করণ ৩.৪৩ (প্রফেশনাল) · বাংলাদেশ'},en:{navHome:'Home',navFeed:'Feed',navMore:'More',navQuran:'Quran',navTasbih:'Tasbih',navSettings:'Settings',brandSub:'Your everyday Islamic companion',curWaqt:'Current Waqt',nextPrayer:'Next Prayer',greet:'Assalamu Alaikum!',qaQibla:'Qibla Compass',qaDua:'Masnun Dua',qaZakat:'Zakat Calculator',qaMosque:'Nearby Mosque',todayHadith:'Hadith of the Day',todayAmal:"Today's Amal",todaySunnah:'Sunnah of the Day',quickAccess:'Quick Access',setTitle:'Settings & About',grpGeneral:'General',grpPrayer:'Prayer & Time',grpAccount:'Account',grpInfo:'Info & Help',lblLang:'App Language',optBn:'Bengali',lblTheme:'Theme',optPink:'Pink · White · Gold',optGreen:'Green · White · Gold',optBlue:'Blue · White · Gold',lblDark:'Dark Mode',lblFontSize:'Font Size',optNormal:'Normal',optBig:'Large',optBigger:'Extra Large',lblBnFont:'Bengali Font',lblArFont:'Arabic Font',lblCity:'City',lblAlert:'Prayer Time Notifications',lblMadhab:'Madhab',valMadhab:'Hanafi',lblMethod:'Calculation Method',valMethod:'Aladhan · Method 1',lblAccount:'My Account',valOptional:'Optional',btnAbout:'About the App',btnShare:'Share',btnInstall:'Install App',feedTitle:'Feed',feedEmpty:'No posts yet — new posts will appear here.',feedBanner:'Completely free - share a beautiful dua, hadith or Islamic thought you know with everyone',feedPlaceholder:'Write a small dua or good word you learned today...',feedPost:'Post',feedMicro:"One good word from you may become the reason for someone else's good deed.",feedLogin:'Log in to post - completely free.',feedGoogle:'Continue with Google',feedOrSimple:'Log in with name + mobile',badgeBest:'Best Post of the Week',badgeContributor:'Regular Contributor',badgeOfficial:'Official',profFollowers:'Followers',profFollowing:'Following',profPosts:'Posts',profFollow:'Follow',profFollowingBtn:'Following',profPostsTitle:'Posts',profSettings:'Settings',loginTitle:'Welcome!',loginSub:'Log in to post and follow others.',editProfile:'Edit Profile',profLoc:'Area',profWork:'Occupation',profCover:'Cover photo',feedPostBtn:'Post',notifTitle:'Notifications',notifEmpty:'No notifications yet',notifReact:'reacted to your post',notifComment:'commented on your post',notifFollow:'started following you',notifLogin:'Log in to see notifications',tabFeed:'Feed',feedWrite:'Share your words with everyone',loginGoogle:'Log in with Google',weeklyBest:'Best post of the week',cmtNone:'No comments yet — write the first one',cmtPh:'Write a comment...',cmtLogin:'Log in to comment',delTxt:'Delete',topicsAll:'All',copyTxt:'Copy',copiedTxt:'Copied',reportTxt:'Report',reportedTxt:'Reported',topicPick:'Topic (optional)',loginBtn:'Log in',feedEmptyTopic:'No posts in this topic yet',newPost:'New Post',tabPosts:'My Posts',tabSaved:'Saved',savedEmpty:'Nothing saved yet - tap Save on any post and it will appear here.',postsEmpty:'No posts yet.',bioHint:'Add a bio',shareTxt:'Share',saveTxt:'Save',savedTxt:'Saved',deleteTxt:'Delete',delConfirm:'Delete this post?',listFollowers:'Followers',listFollowing:'Following',suggestTitle:'Suggested for you',relNow:'Just now',relMin:'min ago',relHour:'hr ago',relDay:'day ago',copied:'Copied',commentPh:'Write a comment...',commentEmpty:'No comments yet - write the first one.',sendTxt:'Send',peopleYou:'You',reactUpokari:'Helpful',reactLove:'Love',reactDua:'Dua',reactMasha:'MashaAllah',reactWow:'Wow',reactDefault:'Like',dailyDhikr:'Daily Dhikr',verLine:'Version 3.43 (Professional) · Bangladesh'}};
 function lngSetText(el,txt){for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3&&n.nodeValue.trim()){var pre=/^\s*/.exec(n.nodeValue)[0],suf=/\s*$/.exec(n.nodeValue)[0];n.nodeValue=pre+txt+suf;return}}el.textContent=txt}
 function applyLang(v){if(v!=='en')v='bn';curLang=v;var d=LNG[v];document.querySelectorAll('[data-lng]').forEach(function(el){var t=d[el.getAttribute('data-lng')];if(t!=null)lngSetText(el,t)});var ls=document.getElementById('langSelect');if(ls)ls.value=v;document.documentElement.lang=v}
 function setLang(v){try{localStorage.setItem('hidayah-lang',v)}catch(e){}applyLang(v)}
@@ -1684,270 +1673,6 @@ var rows=[['i-lsunrise','ফজর',PT.Fajr,PT.Sunrise],['i-lsun','যুহর'
 return rows.map(function(p){var isNow=cw&&cw.name===p[1];return '<div class="feature prow'+(isNow?' now':'')+'"><svg class="ic picon lic"><use href="#'+p[0]+'"/></svg><div><b>'+p[1]+'</b></div><div class="prange">'+(isNow?'<span class="pdot"></span>':'')+mcFmt(p[2])+' - '+mcFmt(p[3])+'</div></div>'}).join('')}
 var _rp2Orig=renderPrayers;
 renderPrayers=function(){_rp2Orig();try{style4Chips()}catch(e){}};
-/* Hidayah v3.44 — hero card rebuilt in the calm reference style:
-   deep teal sky, big white progress arc, current waqt + remaining time,
-   glowing moon (night) / sun (day), glass pills for place + sunrise/sunset. */
-var HXCSS = ''
-+ '.herox{border-radius:24px;padding:20px 18px 16px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(180deg,#0c5249 0%,#07332e 82%);box-shadow:0 10px 26px rgba(0,0,0,.35);margin-bottom:13px}'
-+ '.herox.day{background:linear-gradient(180deg,#17617a 0%,#2e7d74 58%,#8aa06b 130%)}'
-+ '.hxcloud{position:absolute;top:60px;right:2px;width:128px;height:15px;border-radius:50%;background:rgba(255,255,255,.20);filter:blur(7px);pointer-events:none}'
-+ '.herox.day .hxcloud{display:none}'
-+ '.hxmoon{position:absolute;top:18px;right:22px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fdfdf8 0 26%,#e8eae2 60%,#d4d8cc 100%);box-shadow:0 0 36px 12px rgba(255,250,218,.38)}'
-+ '.herox.day .hxmoon{display:none}'
-+ '.hxsun{position:absolute;top:14px;right:18px;width:54px;height:54px;display:none}'
-+ '.herox.day .hxsun{display:block}'
-+ '.hxstar{position:absolute;border-radius:50%;background:rgba(255,255,255,.75)}'
-+ '.herox.day .hxstar{display:none}'
-+ '.hxarc{display:block;width:86%;margin:2px auto 0}'
-+ '.hxcenter{position:absolute;top:52px;left:0;right:0;text-align:center}'
-+ '.hxname{font-size:31px;font-weight:800}'
-+ '.hxsub{font-size:15.5px;opacity:.88;margin-top:3px}'
-+ '.hxcount{font-size:41px;font-weight:800;letter-spacing:1px;margin-top:2px;font-variant-numeric:tabular-nums}'
-+ '.hxpills{display:flex;gap:9px;margin-top:16px;position:relative}'
-+ '.hxpill{background:rgba(255,255,255,.13);border-radius:999px;padding:9px 11px;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;color:#fff;min-width:0}'
-+ '.herox.day .hxpill{background:rgba(255,255,255,.16);border-color:transparent}'
-+ '.hxpill svg{width:17px;height:17px;flex:none}'
-+ '.hxpill .ell{overflow:hidden;text-overflow:ellipsis}'
-+ '.hxpill.r{flex:1.35;justify-content:space-between}'
-+ '.hxpill.l{flex:1}'
-+ '.hxdiv{width:1px;height:16px;background:rgba(255,255,255,.35);flex:none}'
-+ '.oldhero{display:none!important}';
-var hxStyle = document.createElement('style');
-hxStyle.textContent = HXCSS;
-document.head.appendChild(hxStyle);
-
-function hxPad(n) { return String(n).padStart(2, '0'); }
-function heroXTick() {
-  var card = document.getElementById('heroX');
-  if (!card || !window.PT || !PT.Fajr) return;
-  var cur = currentWaqt();
-  if (!cur) return;
-  var now = new Date();
-  var nowMin = now.getHours() * 60 + now.getMinutes();
-  var sMin = t2m(cur.s), eMin = t2m(cur.e);
-  if (eMin <= sMin) eMin += 1440;
-  var nMin = nowMin;
-  if (nMin < sMin) nMin += 1440;
-  var remainSec = Math.max(0, (eMin * 60) - (nowMin * 60 + now.getSeconds()) + (nMin - nowMin) * 60);
-  var hh = Math.floor(remainSec / 3600), mm = Math.floor((remainSec % 3600) / 60), ss = remainSec % 60;
-  var nameEl = document.getElementById('hxName');
-  if (nameEl) nameEl.textContent = cur.name;
-  var cEl = document.getElementById('hxCount');
-  if (cEl) cEl.textContent = bn(hxPad(hh)) + ':' + bn(hxPad(mm)) + ':' + bn(hxPad(ss));
-  var frac = (eMin > sMin) ? Math.min(1, Math.max(0, (nMin - sMin) / (eMin - sMin))) : 0;
-  var fg = document.getElementById('hxArcFg');
-  if (fg) fg.setAttribute('stroke-dasharray', (frac * 100).toFixed(1) + ' 100');
-  var night = (nowMin >= t2m(PT.Maghrib)) || (nowMin < t2m(PT.Sunrise));
-  card.classList.toggle('day', !night);
-  var cityEl = document.getElementById('hxCity');
-  if (cityEl) {
-    var sc = document.getElementById('stripCity');
-    var lbl = document.getElementById('cityLabel');
-    var nm = (sc && sc.textContent.trim()) || (lbl && lbl.textContent.trim()) || currentCity;
-    if (cityEl.textContent !== nm) cityEl.textContent = nm;
-  }
-  var sr = document.getElementById('hxSr'); if (sr) sr.textContent = mcFmt(PT.Sunrise);
-  var sst = document.getElementById('hxSs'); if (sst) sst.textContent = mcFmt(PT.Maghrib);
-}
-setInterval(function(){heroXTick()}, 1000);
-(function () {
-  var iv = setInterval(function () {
-    if (window.PT && PT.Fajr) { heroXTick(); clearInterval(iv); }
-  }, 600);
-  setTimeout(function () { clearInterval(iv); }, 20000);
-})();
-
-/* Hidayah v3.45 - home rebuilt serially per the reference video (owner's own data/branding):
-   top cards stay; hero first with alternating fard/nafl name; prayer list card on home
-   with alarm circles; amal card as progress rings; features; forbidden; nafl on home;
-   sehri strip; Ramadan; fasting banner; hadith; moment dua; sunnah; share card.
-   Greeting strip, feed banner, quick-4, location row and chips are hidden (kept in DOM
-   because older renderers write into them). */
-var HXCSS2 = ''
-+ '#home .creatorstrip,#home .feedbanner,#home .qa-row,#home .locrow,#home .chips{display:none!important}'
-+ '.hplist{padding:6px 14px 10px}'
-+ '.pal{width:26px;height:26px;border-radius:50%;border:2px solid #c9cdd1;flex:none;margin-left:10px;cursor:pointer;position:relative}'
-+ '.pal.on{border-color:var(--pink);background:var(--pink)}'
-+ '.pal.on::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}'
-+ 'html[data-dark="1"] .pal{border-color:#5a6068}'
-+ '.amalrings{display:flex;justify-content:space-between;gap:4px;margin:14px 0 6px}'
-+ '.aring{width:19%;text-align:center}'
-+ '.aring svg{width:56px;height:56px;transform:rotate(-90deg)}'
-+ '.aring .ac{font-size:15px;font-weight:700;margin-top:2px}'
-+ '.aring .as{font-size:11.5px;color:var(--muted)}'
-+ '.aheadline{font-size:19px;font-weight:800;line-height:1.45;margin-top:2px}'
-+ '.aorn{display:flex;align-items:center;gap:8px;margin:8px 0 2px}'
-+ '.aorn i{height:2px;background:var(--gold,#c9a44c);flex:1;border-radius:2px}'
-+ '.aorn b{color:var(--gold,#c9a44c);font-size:11px}'
-+ '.abtn{display:block;width:100%;margin-top:12px;background:var(--pink);color:#fff;border:none;border-radius:999px;padding:13px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}'
-+ '.moment-ar{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:24px;line-height:2.1;text-align:center;color:var(--ink);margin:10px 0 6px}'
-+ '.sharecard{text-align:center}'
-+ '.sharecard .big{font-size:19px;font-weight:800}'
-+ '#hxName,#hxCount{transition:opacity .3s}';
-var hxStyle2 = document.createElement('style');
-hxStyle2.textContent = HXCSS2;
-document.head.appendChild(hxStyle2);
-
-/* --- hero: alternating fard / nafl name (like the reference video: Isha <-> Tahajjud) --- */
-var HXALT = false;
-setInterval(function(){ HXALT = !HXALT; }, 3000);
-function hxNaflWin(){
-  if(!PT || !PT.Fajr) return null;
-  var n = new Date();
-  var now = n.getHours()*60 + n.getMinutes() + n.getSeconds()/60;
-  var sr = t2m(PT.Sunrise), mg = t2m(PT.Maghrib), is2 = t2m(PT.Isha), fj = t2m(PT.Fajr);
-  if(now >= sr && now < sr + 15) return {name:'ইশরাক', s:sr, e:sr + 15};
-  if(now >= mg && now < is2) return {name:'আওয়াবিন', s:mg, e:is2};
-  if(now >= is2) return {name:'তাহাজ্জুদ', s:is2, e:fj + 1440};
-  if(now < fj) return {name:'তাহাজ্জুদ', s:is2 - 1440, e:fj};
-  return null;
-}
-var HX_LASTNAME = '';
-function heroXTick(){
-  var card = document.getElementById('heroX');
-  if(!card || !PT || !PT.Fajr) return;
-  var w = currentWaqt(); if(!w) return;
-  var n = new Date();
-  var nowMin = n.getHours()*60 + n.getMinutes() + n.getSeconds()/60;
-  var sMin = t2m(w.s), eMin = t2m(w.e);
-  if(eMin <= sMin) eMin += 1440;
-  var nm = nowMin; if(nm < sMin) nm += 1440;
-  var disp = {name:w.name, s:sMin, e:eMin};
-  var nf = hxNaflWin();
-  if(nf && HXALT) disp = {name:nf.name, s:nf.s, e:nf.e};
-  var left = Math.max(0, Math.floor(disp.e*60 - (nm*60 + n.getSeconds() % 60) - (n.getSeconds())));
-  left = Math.max(0, Math.round(disp.e*60 - nm*60));
-  var hh = Math.floor(left/3600), mm2 = Math.floor((left%3600)/60), ss = left%60;
-  function p2(x){ return bn(String(x).padStart(2,'0')); }
-  var nameEl = document.getElementById('hxName'), cntEl = document.getElementById('hxCount');
-  if(nameEl){
-    if(HX_LASTNAME !== disp.name){
-      HX_LASTNAME = disp.name;
-      nameEl.style.opacity = 0;
-      (function(nm2){ setTimeout(function(){ nameEl.textContent = nm2; nameEl.style.opacity = 1; }, 280); })(disp.name);
-    } else if(nameEl.textContent !== disp.name && nameEl.style.opacity !== '0'){
-      nameEl.textContent = disp.name;
-    }
-  }
-  if(cntEl) cntEl.textContent = p2(hh) + ':' + p2(mm2) + ':' + p2(ss);
-  var fg = document.getElementById('hxArcFg');
-  if(fg){
-    var span = disp.e - disp.s;
-    var frac = span > 0 ? (nm - disp.s)/span : 0;
-    if(frac < 0) frac = 0; if(frac > 1) frac = 1;
-    fg.style.strokeDashoffset = (100 - frac*88).toFixed(1);
-  }
-  var srEl = document.getElementById('hxSr'), ssEl = document.getElementById('hxSs');
-  if(srEl) srEl.textContent = mcFmt(PT.Sunrise);
-  if(ssEl) ssEl.textContent = mcFmt(PT.Maghrib);
-  var cityEl = document.getElementById('hxCity');
-  if(cityEl){
-    var city = '';
-    var sc = document.getElementById('stripCity');
-    if(sc && sc.textContent) city = sc.textContent;
-    if(!city){ var lbl = document.getElementById('cityLabel'); if(lbl && lbl.textContent) city = lbl.textContent; }
-    if(!city) city = currentCity;
-    if(cityEl.textContent !== city) cityEl.textContent = city;
-  }
-  var day = (nm >= t2m(PT.Sunrise) && nm < t2m(PT.Maghrib));
-  card.classList.toggle('day', day);
-}
-
-/* --- prayer rows with alarm circles (home + prayer view share rangeRowsHtml) --- */
-function palGet(){ try{ return JSON.parse(localStorage.getItem('hidayah-pal') || '{}'); }catch(e){ return {}; } }
-function palToggle(key){
-  var p = palGet();
-  p[key] = !p[key];
-  try{ localStorage.setItem('hidayah-pal', JSON.stringify(p)); }catch(e){}
-  syToast(p[key] ? 'পছন্দ সংরক্ষিত হয়েছে' : 'পছন্দ সরিয়ে দেওয়া হয়েছে');
-  try{ renderPrayers(); }catch(e){}
-}
-function rangeRowsHtml(){
-  if(!PT) return '';
-  var cw = currentWaqt();
-  var nf = PT.Fajr;
-  var tw = null;
-  try{ var d = new Date(); d.setDate(d.getDate()+1); var k = 'hidayah-times3-' + currentCity + '-' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); var c = localStorage.getItem(k); if(c) tw = JSON.parse(c); }catch(e){}
-  if(tw && tw.Fajr) nf = tw.Fajr;
-  var pals = palGet();
-  var rows = [['i-lsunrise','ফজর','Fajr',PT.Fajr,PT.Sunrise],['i-lsun','যোহর','Dhuhr',PT.Dhuhr,PT.Asr],['i-lsun','আসর','Asr',PT.Asr,PT.Maghrib],['i-lmaghrib','মাগরিব','Maghrib',PT.Maghrib,PT.Isha],['i-lmoon','ইশা','Isha',PT.Isha,nf]];
-  return rows.map(function(p){
-    var isNow = cw && cw.name === p[1];
-    return '<div class="feature prow' + (isNow ? ' now' : '') + '"><svg class="ic picon lic"><use href="#' + p[0] + '"/></svg><div><b>' + p[1] + '</b></div><div class="prange">' + (isNow ? '<span class="pdot"></span>' : '') + mcFmt(p[3]) + ' - ' + mcFmt(p[4]) + '</div><span class="pal' + (pals[p[2]] ? ' on' : '') + '" onclick="event.stopPropagation();palToggle(\'' + p[2] + '\')"></span></div>';
-  }).join('');
-}
-function fillHomeRows(){
-  var el = document.getElementById('homePrayerRows');
-  if(el && PT) el.innerHTML = rangeRowsHtml();
-}
-var _rp3Orig = renderPrayers;
-renderPrayers = function(){ _rp3Orig(); try{ fillHomeRows(); }catch(e){} try{ fillNaflHome(); }catch(e){} };
-
-/* --- nafl card on home --- */
-function fillNaflHome(){
-  var els = document.querySelectorAll('.naflSlot');
-  if(!els.length || !PT) return;
-  var rows = [
-    ['দুহা', mm2t(t2m(PT.Sunrise) + 15) + ' - ' + mm2t(t2m(PT.Dhuhr) - 5)],
-    ['জাওয়াল শুরু', PT.Dhuhr],
-    ['আওয়াবিন', 'মাগরিবের পর - ' + mm2t(t2m(PT.Isha) - 1)],
-    ['তাহাজ্জুদ', 'ইশার পর - ' + PT.Fajr]
-  ];
-  var h = rows.map(function(r){ return '<div class="feature"><div><b>' + r[0] + '</b></div><span class="arrow" style="font-size:14.5px;color:var(--muted)">' + bn(r[1]) + '</span></div>'; }).join('');
-  h += '<div style="font-size:13px;color:#178a4c;padding:8px 2px 2px">রাতের শেষ ১/৩ শুরু: ' + mcFmt(PT.Lastthird) + '</div>';
-  els.forEach(function(el){ el.innerHTML = h; });
-}
-
-/* --- amal card as progress rings (first five = the five prayers) --- */
-function renderAmalHome(){
-  var row = document.getElementById('amalRingRow');
-  var d = new Date();
-  var a = amalGet(d);
-  var done = AMAL_ITEMS.filter(function(x){ return a[x[0]]; }).length;
-  var txt = document.getElementById('amalCardTxt');
-  if(txt) txt.textContent = 'আজকের আমল · ' + bn(done) + '/' + bn(AMAL_ITEMS.length);
-  var head = document.getElementById('amalHead');
-  if(head) head.textContent = done === 0 ? 'অল্প আমলই হোক, কিন্তু নিয়মিত হোক' : (done >= AMAL_ITEMS.length ? 'আলহামদুলিল্লাহ! আজকের সব আমল সম্পন্ন' : 'মাশাআল্লাহ, ' + bn(done) + 'টি আমল সম্পন্ন');
-  var sub = document.getElementById('amalCardSub');
-  if(sub){
-    var left = AMAL_ITEMS.filter(function(x){ return !a[x[0]]; });
-    sub.textContent = left.length ? ('পরেরটি: ' + left[0][1] + ' — শুরু করি?') : 'আল্লাহ আপনার আমল কবুল করুন';
-  }
-  if(row){
-    var five = AMAL_ITEMS.slice(0, 5);
-    row.innerHTML = five.map(function(x){
-      var dn = !!a[x[0]];
-      var circ = 2 * Math.PI * 24;
-      return '<div class="aring"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#f3dce6" stroke-width="5"/><circle cx="28" cy="28" r="24" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (dn ? '0' : circ.toFixed(1)) + '"/>' + (dn ? '<text x="28" y="37" text-anchor="middle" font-size="19" fill="var(--pink)" font-weight="700" transform="rotate(90 28 28)">✓</text>' : '') + '</svg><div class="ac">' + x[1].replace(' নামাজ', '') + '</div><div class="as">' + (dn ? 'শেষ' : 'বাকি') + '</div></div>';
-    }).join('');
-  }
-}
-
-/* --- moment dua card on home --- */
-function renderMomentDua(){
-  var el = document.getElementById('momentDua');
-  if(!el || typeof DUAS === 'undefined') return;
-  var pool = DUAS.filter(function(x){ return x.a && x.a.length >= 60 && x.m; });
-  if(!pool.length) return;
-  var now = new Date();
-  var doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-  var x = pool[doy % pool.length];
-  el.innerHTML = '<div class="row"><b>এই মুহূর্তের দোয়া</b><span class="tag">' + sbEsc(x.c) + '</span></div>'
-    + '<div style="font-weight:700;margin-top:8px">' + sbEsc(x.t) + '</div>'
-    + '<div class="moment-ar">' + sbEsc(x.a) + '</div>'
-    + '<div class="muted" style="font-size:14px;line-height:1.75">' + sbEsc(x.m) + '</div>'
-    + '<button class="abtn" style="background:var(--soft);color:var(--pink)" onclick="showView(\'dua\')">আরও দেখুন ›</button>';
-}
-(function(){
-  var tries = 0;
-  var iv = setInterval(function(){
-    tries++;
-    try{ renderMomentDua(); }catch(e){}
-    try{ renderAmalHome(); }catch(e){}
-    if(tries >= 20) clearInterval(iv);
-  }, 600);
-})();
-
 function renderAccount(){renderProfileHead();refreshNotifBadge();var box=document.getElementById('accountBody');if(!box)return;var note='<p class="muted" style="margin:4px 0 10px">লগইন ছাড়াই সব ফিচার ব্যবহার করা যায়। লগইন করলে আপনার আমল, তাসবীহ, কাযা ও বুকমার্ক সব ডিভাইসে সিঙ্ক হবে।</p>';var msg=SB_MSG?('<p style="margin:8px 0;padding:9px 12px;border-radius:12px;background:'+(SB_MSG_OK?'#e7f6ec':'#fdecec')+';color:'+(SB_MSG_OK?'#157347':'#b02a2a')+';font-size:14px">'+sbEsc(SB_MSG)+'</p>'):'';
 if(SB_RECOVERY){box.innerHTML=note+'<p style="margin:6px 0"><b>নতুন পাসওয়ার্ড বসান</b></p><input id="acctNewPass" type="password" placeholder="নতুন পাসওয়ার্ড" autocomplete="new-password" style="width:100%;box-sizing:border-box;margin:5px 0"><button onclick="sbSetNewPassword()" style="width:100%;background:var(--pink);color:#fff;border:0;border-radius:24px;padding:11px 18px;font-weight:700;margin-top:6px">নতুন পাসওয়ার্ড সংরক্ষণ করুন</button>'+msg;return}
 if(!window.SB){box.innerHTML=note+'<p class="muted">ইন্টারনেট ছাড়া অ্যাকাউন্ট ব্যবহার করা যাবে না। সংযোগ এলে পেজটি আবার খুলুন — বাকি সব ফিচার লগইন ছাড়াই চলছে।</p>'+msg;return}
