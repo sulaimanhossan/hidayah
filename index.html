@@ -1003,6 +1003,7 @@ html[data-dark="1"] footer{color:#8a8a8a}
  <div class="notice">প্রতিদিনের হিসাব আপনার ফোনেই সংরক্ষিত থাকে। ওয়াক্তের নামাজ পড়া হলে টিক দিন — সপ্তাহের অগ্রগতি উপরে দেখা যাবে।</div>
 </section>
 
+<section class="view" id="amalflow" style="display:none"><div class="af-head"><button class="af-back" onclick="afExit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>আজকের আমল</b></div><div class="af-segs" id="afSegs"></div><div id="afBody"></div></div>
 <section class="view" id="asma">
  <div class="section-title">আসমাউল হুসনা <span>আল্লাহর ৯৯ নাম</span></div>
  <div class="notice">রাসূলুল্লাহ ﷺ বলেছেন: আল্লাহর ৯৯টি নাম রয়েছে — যে এগুলো মুখস্থ ও ধারণ করবে, সে জান্নাতে প্রবেশ করবে। (বুখারী, মুসলিম)</div>
@@ -1084,7 +1085,7 @@ html[data-dark="1"] footer{color:#8a8a8a}
   <div class="setting-row row"><span class="set-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><button class="outline" style="flex:1" data-lng="btnShare" onclick="shareApp()">শেয়ার করুন</button></div>
   <div class="setting-row row" id="installBtnRow" style="display:none"><span class="set-ic"><svg class="ic"><use href="#i-check"/></svg></span><button class="outline" style="flex:1" data-lng="btnInstall" onclick="installApp()">অ্যাপ ইনস্টল করুন</button></div>
  </div>
- <div class="card" style="text-align:center"><img id="setLogo" alt="হিদায়াহ লোগো" style="width:84px;height:84px;border-radius:20px"><h2 style="color:var(--pink);margin:8px 0">হিদায়াহ</h2><small class="muted" data-lng="verLine">সংস্করণ ৩.৬১ (প্রফেশনাল) · বাংলাদেশ</small></div>
+ <div class="card" style="text-align:center"><img id="setLogo" alt="হিদায়াহ লোগো" style="width:84px;height:84px;border-radius:20px"><h2 style="color:var(--pink);margin:8px 0">হিদায়াহ</h2><small class="muted" data-lng="verLine">সংস্করণ ৩.৬২ (প্রফেশনাল) · বাংলাদেশ</small></div>
 </section>
 <footer>হিদায়াহ · আপনার প্রতিদিনের ইসলামিক সঙ্গী</footer>
 
@@ -1334,7 +1335,7 @@ function setTheme(v){const root=document.documentElement.style;if(v==='green'){r
 function setDark(on){var h=document.documentElement;if(on){h.setAttribute('data-dark','1')}else{h.removeAttribute('data-dark')}try{localStorage.setItem('hidayah-dark',on?'1':'0')}catch(e){}var dt=document.getElementById('darkToggle');if(dt)dt.checked=!!on}
 function setFontSize(v){document.body.style.fontSize=v;try{localStorage.setItem('hidayah-font',v)}catch(e){}}
 var curLang='bn';
-var LNG={bn:{navHome:'হোম',navFeed:'ফিড',navMore:'আরও',navQuran:'কুরআন',navTasbih:'তাসবিহ',navSettings:'সেটিংস',brandSub:'আপনার প্রতিদিনের ইসলামিক সঙ্গী',curWaqt:'বর্তমান ওয়াক্ত',nextPrayer:'পরবর্তী নামাজ',greet:'আসসালামু আলাইকুম!',qaQibla:'কিবলা কম্পাস',qaDua:'মাসনুন দোয়া',qaZakat:'যাকাত ক্যালকুলেটর',qaMosque:'নিকটস্থ মসজিদ',todayHadith:'আজকের হাদিস',todayAmal:'আজকের আমল',todaySunnah:'আজকের সুন্নাহ',quickAccess:'দ্রুত অ্যাক্সেস',setTitle:'সেটিংস ও অ্যাপ পরিচিতি',grpGeneral:'সাধারণ',grpPrayer:'নামাজ ও সময়',grpAccount:'অ্যাকাউন্ট',grpInfo:'তথ্য ও সাহায্য',lblLang:'অ্যাপের ভাষা',optBn:'বাংলা',lblTheme:'থিম',optPink:'গোলাপি · সাদা · গোল্ড',optGreen:'সবুজ · সাদা · গোল্ড',optBlue:'নীল · সাদা · গোল্ড',lblDark:'ডার্ক মোড',lblFontSize:'ফন্ট সাইজ',optNormal:'স্বাভাবিক',optBig:'বড়',optBigger:'আরও বড়',lblBnFont:'বাংলা ফন্ট',lblArFont:'আরবি ফন্ট',lblCity:'শহর',lblAlert:'নামাজের সময় নোটিফিকেশন',lblMadhab:'মাজহাব',valMadhab:'হানাফি',lblMethod:'হিসাব পদ্ধতি',valMethod:'আলআধান · পদ্ধতি ১',lblAccount:'আমার অ্যাকাউন্ট',valOptional:'ঐচ্ছিক',btnAbout:'অ্যাপ সম্পর্কে',btnShare:'শেয়ার করুন',btnInstall:'অ্যাপ ইনস্টল করুন',feedTitle:'ফিড',feedEmpty:'এখনো কোনো পোস্ট নেই — নতুন পোস্ট এলে এখানে দেখা যাবে।',feedBanner:'সম্পূর্ণ ফ্রি • আপনার জানা একটি সুন্দর দোয়া, হাদিস বা দ্বীনি ভাবনা সবার সাথে শেয়ার করুন',feedPlaceholder:'আজকের শেখা একটি ছোট দোয়া বা ভালো কথা লিখুন...',feedPost:'পোস্ট করুন',feedMicro:'আপনার একটি ভালো কথা অন্য কারও আমলের কারণ হতে পারে।',feedLogin:'পোস্ট করতে লগইন করুন — একদম ফ্রি।',feedGoogle:'Google দিয়ে লগইন করুন',feedOrSimple:'নাম + মোবাইল দিয়ে লগইন',badgeBest:'সাপ্তাহিক সেরা পোস্ট',badgeContributor:'নিয়মিত অবদানকারী',badgeOfficial:'অফিসিয়াল',profFollowers:'ফলোয়ার',profFollowing:'ফলোয়িং',profPosts:'পোস্ট',profFollow:'ফলো করুন',profFollowingBtn:'ফলোয়িং',profPostsTitle:'পোস্টসমূহ',profSettings:'সেটিংস',loginTitle:'স্বাগতম!',loginSub:'পোস্ট করতে ও অন্যদের ফলো করতে লগইন করুন।',editProfile:'প্রোফাইল এডিট করুন',profLoc:'এলাকা',profWork:'পেশা',profCover:'কভার ছবি',feedPostBtn:'পোস্ট করুন',notifTitle:'নোটিফিকেশন',notifEmpty:'এখনো কোনো নোটিফিকেশন নেই',notifReact:'আপনার পোস্টে রিঅ্যাকশন দিয়েছেন',notifComment:'আপনার পোস্টে মন্তব্য করেছেন',notifFollow:'আপনাকে ফলো করা শুরু করেছেন',notifLogin:'নোটিফিকেশন দেখতে লগইন করুন',tabFeed:'ফিড',feedWrite:'আপনার কথা সবার সাথে শেয়ার করুন',loginGoogle:'Google দিয়ে লগইন করুন',weeklyBest:'সাপ্তাহিক সেরা পোস্ট',cmtNone:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন',cmtPh:'মন্তব্য লিখুন...',cmtLogin:'লগইন করে মন্তব্য করুন',delTxt:'মুছুন',topicsAll:'সব',copyTxt:'কপি',copiedTxt:'কপি হয়েছে',reportTxt:'রিপোর্ট',reportedTxt:'রিপোর্ট করা হয়েছে',topicPick:'বিষয় (ঐচ্ছিক)',loginBtn:'লগইন করুন',feedEmptyTopic:'এই বিষয়ে এখনো কোনো পোস্ট নেই',newPost:'নতুন পোস্ট',tabPosts:'আমার পোস্ট',tabSaved:'সংরক্ষিত',savedEmpty:'এখনো কিছু সংরক্ষণ করেননি — কোনো পোস্টে সংরক্ষণ বাটনে চাপ দিলে এখানে জমা হবে।',postsEmpty:'এখনো কোনো পোস্ট নেই।',bioHint:'বায়ো যোগ করুন',shareTxt:'শেয়ার',saveTxt:'সংরক্ষণ',savedTxt:'সংরক্ষিত',deleteTxt:'মুছুন',delConfirm:'পোস্টটি মুছে ফেলতে চান?',listFollowers:'ফলোয়ার',listFollowing:'ফলোয়িং',suggestTitle:'আপনার জন্য সাজেস্ট',relNow:'এখনই',relMin:'মিনিট আগে',relHour:'ঘণ্টা আগে',relDay:'দিন আগে',copied:'কপি হয়েছে',commentPh:'মন্তব্য লিখুন...',commentEmpty:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন।',sendTxt:'পাঠান',peopleYou:'তুমি',reactUpokari:'উপকারী',reactLove:'ভালোবাসা',reactDua:'দোয়া',reactMasha:'মাশাআল্লাহ',reactWow:'অবাক',reactDefault:'পছন্দ',dailyDhikr:'আজকের জিকির',verLine:'সংস্করণ ৩.৬১ (প্রফেশনাল) · বাংলাদেশ'},en:{navHome:'Home',navFeed:'Feed',navMore:'More',navQuran:'Quran',navTasbih:'Tasbih',navSettings:'Settings',brandSub:'Your everyday Islamic companion',curWaqt:'Current Waqt',nextPrayer:'Next Prayer',greet:'Assalamu Alaikum!',qaQibla:'Qibla Compass',qaDua:'Masnun Dua',qaZakat:'Zakat Calculator',qaMosque:'Nearby Mosque',todayHadith:'Hadith of the Day',todayAmal:"Today's Amal",todaySunnah:'Sunnah of the Day',quickAccess:'Quick Access',setTitle:'Settings & About',grpGeneral:'General',grpPrayer:'Prayer & Time',grpAccount:'Account',grpInfo:'Info & Help',lblLang:'App Language',optBn:'Bengali',lblTheme:'Theme',optPink:'Pink · White · Gold',optGreen:'Green · White · Gold',optBlue:'Blue · White · Gold',lblDark:'Dark Mode',lblFontSize:'Font Size',optNormal:'Normal',optBig:'Large',optBigger:'Extra Large',lblBnFont:'Bengali Font',lblArFont:'Arabic Font',lblCity:'City',lblAlert:'Prayer Time Notifications',lblMadhab:'Madhab',valMadhab:'Hanafi',lblMethod:'Calculation Method',valMethod:'Aladhan · Method 1',lblAccount:'My Account',valOptional:'Optional',btnAbout:'About the App',btnShare:'Share',btnInstall:'Install App',feedTitle:'Feed',feedEmpty:'No posts yet — new posts will appear here.',feedBanner:'Completely free - share a beautiful dua, hadith or Islamic thought you know with everyone',feedPlaceholder:'Write a small dua or good word you learned today...',feedPost:'Post',feedMicro:"One good word from you may become the reason for someone else's good deed.",feedLogin:'Log in to post - completely free.',feedGoogle:'Continue with Google',feedOrSimple:'Log in with name + mobile',badgeBest:'Best Post of the Week',badgeContributor:'Regular Contributor',badgeOfficial:'Official',profFollowers:'Followers',profFollowing:'Following',profPosts:'Posts',profFollow:'Follow',profFollowingBtn:'Following',profPostsTitle:'Posts',profSettings:'Settings',loginTitle:'Welcome!',loginSub:'Log in to post and follow others.',editProfile:'Edit Profile',profLoc:'Area',profWork:'Occupation',profCover:'Cover photo',feedPostBtn:'Post',notifTitle:'Notifications',notifEmpty:'No notifications yet',notifReact:'reacted to your post',notifComment:'commented on your post',notifFollow:'started following you',notifLogin:'Log in to see notifications',tabFeed:'Feed',feedWrite:'Share your words with everyone',loginGoogle:'Log in with Google',weeklyBest:'Best post of the week',cmtNone:'No comments yet — write the first one',cmtPh:'Write a comment...',cmtLogin:'Log in to comment',delTxt:'Delete',topicsAll:'All',copyTxt:'Copy',copiedTxt:'Copied',reportTxt:'Report',reportedTxt:'Reported',topicPick:'Topic (optional)',loginBtn:'Log in',feedEmptyTopic:'No posts in this topic yet',newPost:'New Post',tabPosts:'My Posts',tabSaved:'Saved',savedEmpty:'Nothing saved yet - tap Save on any post and it will appear here.',postsEmpty:'No posts yet.',bioHint:'Add a bio',shareTxt:'Share',saveTxt:'Save',savedTxt:'Saved',deleteTxt:'Delete',delConfirm:'Delete this post?',listFollowers:'Followers',listFollowing:'Following',suggestTitle:'Suggested for you',relNow:'Just now',relMin:'min ago',relHour:'hr ago',relDay:'day ago',copied:'Copied',commentPh:'Write a comment...',commentEmpty:'No comments yet - write the first one.',sendTxt:'Send',peopleYou:'You',reactUpokari:'Helpful',reactLove:'Love',reactDua:'Dua',reactMasha:'MashaAllah',reactWow:'Wow',reactDefault:'Like',dailyDhikr:'Daily Dhikr',verLine:'Version 3.44 (Professional) · Bangladesh'}};
+var LNG={bn:{navHome:'হোম',navFeed:'ফিড',navMore:'আরও',navQuran:'কুরআন',navTasbih:'তাসবিহ',navSettings:'সেটিংস',brandSub:'আপনার প্রতিদিনের ইসলামিক সঙ্গী',curWaqt:'বর্তমান ওয়াক্ত',nextPrayer:'পরবর্তী নামাজ',greet:'আসসালামু আলাইকুম!',qaQibla:'কিবলা কম্পাস',qaDua:'মাসনুন দোয়া',qaZakat:'যাকাত ক্যালকুলেটর',qaMosque:'নিকটস্থ মসজিদ',todayHadith:'আজকের হাদিস',todayAmal:'আজকের আমল',todaySunnah:'আজকের সুন্নাহ',quickAccess:'দ্রুত অ্যাক্সেস',setTitle:'সেটিংস ও অ্যাপ পরিচিতি',grpGeneral:'সাধারণ',grpPrayer:'নামাজ ও সময়',grpAccount:'অ্যাকাউন্ট',grpInfo:'তথ্য ও সাহায্য',lblLang:'অ্যাপের ভাষা',optBn:'বাংলা',lblTheme:'থিম',optPink:'গোলাপি · সাদা · গোল্ড',optGreen:'সবুজ · সাদা · গোল্ড',optBlue:'নীল · সাদা · গোল্ড',lblDark:'ডার্ক মোড',lblFontSize:'ফন্ট সাইজ',optNormal:'স্বাভাবিক',optBig:'বড়',optBigger:'আরও বড়',lblBnFont:'বাংলা ফন্ট',lblArFont:'আরবি ফন্ট',lblCity:'শহর',lblAlert:'নামাজের সময় নোটিফিকেশন',lblMadhab:'মাজহাব',valMadhab:'হানাফি',lblMethod:'হিসাব পদ্ধতি',valMethod:'আলআধান · পদ্ধতি ১',lblAccount:'আমার অ্যাকাউন্ট',valOptional:'ঐচ্ছিক',btnAbout:'অ্যাপ সম্পর্কে',btnShare:'শেয়ার করুন',btnInstall:'অ্যাপ ইনস্টল করুন',feedTitle:'ফিড',feedEmpty:'এখনো কোনো পোস্ট নেই — নতুন পোস্ট এলে এখানে দেখা যাবে।',feedBanner:'সম্পূর্ণ ফ্রি • আপনার জানা একটি সুন্দর দোয়া, হাদিস বা দ্বীনি ভাবনা সবার সাথে শেয়ার করুন',feedPlaceholder:'আজকের শেখা একটি ছোট দোয়া বা ভালো কথা লিখুন...',feedPost:'পোস্ট করুন',feedMicro:'আপনার একটি ভালো কথা অন্য কারও আমলের কারণ হতে পারে।',feedLogin:'পোস্ট করতে লগইন করুন — একদম ফ্রি।',feedGoogle:'Google দিয়ে লগইন করুন',feedOrSimple:'নাম + মোবাইল দিয়ে লগইন',badgeBest:'সাপ্তাহিক সেরা পোস্ট',badgeContributor:'নিয়মিত অবদানকারী',badgeOfficial:'অফিসিয়াল',profFollowers:'ফলোয়ার',profFollowing:'ফলোয়িং',profPosts:'পোস্ট',profFollow:'ফলো করুন',profFollowingBtn:'ফলোয়িং',profPostsTitle:'পোস্টসমূহ',profSettings:'সেটিংস',loginTitle:'স্বাগতম!',loginSub:'পোস্ট করতে ও অন্যদের ফলো করতে লগইন করুন।',editProfile:'প্রোফাইল এডিট করুন',profLoc:'এলাকা',profWork:'পেশা',profCover:'কভার ছবি',feedPostBtn:'পোস্ট করুন',notifTitle:'নোটিফিকেশন',notifEmpty:'এখনো কোনো নোটিফিকেশন নেই',notifReact:'আপনার পোস্টে রিঅ্যাকশন দিয়েছেন',notifComment:'আপনার পোস্টে মন্তব্য করেছেন',notifFollow:'আপনাকে ফলো করা শুরু করেছেন',notifLogin:'নোটিফিকেশন দেখতে লগইন করুন',tabFeed:'ফিড',feedWrite:'আপনার কথা সবার সাথে শেয়ার করুন',loginGoogle:'Google দিয়ে লগইন করুন',weeklyBest:'সাপ্তাহিক সেরা পোস্ট',cmtNone:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন',cmtPh:'মন্তব্য লিখুন...',cmtLogin:'লগইন করে মন্তব্য করুন',delTxt:'মুছুন',topicsAll:'সব',copyTxt:'কপি',copiedTxt:'কপি হয়েছে',reportTxt:'রিপোর্ট',reportedTxt:'রিপোর্ট করা হয়েছে',topicPick:'বিষয় (ঐচ্ছিক)',loginBtn:'লগইন করুন',feedEmptyTopic:'এই বিষয়ে এখনো কোনো পোস্ট নেই',newPost:'নতুন পোস্ট',tabPosts:'আমার পোস্ট',tabSaved:'সংরক্ষিত',savedEmpty:'এখনো কিছু সংরক্ষণ করেননি — কোনো পোস্টে সংরক্ষণ বাটনে চাপ দিলে এখানে জমা হবে।',postsEmpty:'এখনো কোনো পোস্ট নেই।',bioHint:'বায়ো যোগ করুন',shareTxt:'শেয়ার',saveTxt:'সংরক্ষণ',savedTxt:'সংরক্ষিত',deleteTxt:'মুছুন',delConfirm:'পোস্টটি মুছে ফেলতে চান?',listFollowers:'ফলোয়ার',listFollowing:'ফলোয়িং',suggestTitle:'আপনার জন্য সাজেস্ট',relNow:'এখনই',relMin:'মিনিট আগে',relHour:'ঘণ্টা আগে',relDay:'দিন আগে',copied:'কপি হয়েছে',commentPh:'মন্তব্য লিখুন...',commentEmpty:'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি করুন।',sendTxt:'পাঠান',peopleYou:'তুমি',reactUpokari:'উপকারী',reactLove:'ভালোবাসা',reactDua:'দোয়া',reactMasha:'মাশাআল্লাহ',reactWow:'অবাক',reactDefault:'পছন্দ',dailyDhikr:'আজকের জিকির',verLine:'সংস্করণ ৩.৬২ (প্রফেশনাল) · বাংলাদেশ'},en:{navHome:'Home',navFeed:'Feed',navMore:'More',navQuran:'Quran',navTasbih:'Tasbih',navSettings:'Settings',brandSub:'Your everyday Islamic companion',curWaqt:'Current Waqt',nextPrayer:'Next Prayer',greet:'Assalamu Alaikum!',qaQibla:'Qibla Compass',qaDua:'Masnun Dua',qaZakat:'Zakat Calculator',qaMosque:'Nearby Mosque',todayHadith:'Hadith of the Day',todayAmal:"Today's Amal",todaySunnah:'Sunnah of the Day',quickAccess:'Quick Access',setTitle:'Settings & About',grpGeneral:'General',grpPrayer:'Prayer & Time',grpAccount:'Account',grpInfo:'Info & Help',lblLang:'App Language',optBn:'Bengali',lblTheme:'Theme',optPink:'Pink · White · Gold',optGreen:'Green · White · Gold',optBlue:'Blue · White · Gold',lblDark:'Dark Mode',lblFontSize:'Font Size',optNormal:'Normal',optBig:'Large',optBigger:'Extra Large',lblBnFont:'Bengali Font',lblArFont:'Arabic Font',lblCity:'City',lblAlert:'Prayer Time Notifications',lblMadhab:'Madhab',valMadhab:'Hanafi',lblMethod:'Calculation Method',valMethod:'Aladhan · Method 1',lblAccount:'My Account',valOptional:'Optional',btnAbout:'About the App',btnShare:'Share',btnInstall:'Install App',feedTitle:'Feed',feedEmpty:'No posts yet — new posts will appear here.',feedBanner:'Completely free - share a beautiful dua, hadith or Islamic thought you know with everyone',feedPlaceholder:'Write a small dua or good word you learned today...',feedPost:'Post',feedMicro:"One good word from you may become the reason for someone else's good deed.",feedLogin:'Log in to post - completely free.',feedGoogle:'Continue with Google',feedOrSimple:'Log in with name + mobile',badgeBest:'Best Post of the Week',badgeContributor:'Regular Contributor',badgeOfficial:'Official',profFollowers:'Followers',profFollowing:'Following',profPosts:'Posts',profFollow:'Follow',profFollowingBtn:'Following',profPostsTitle:'Posts',profSettings:'Settings',loginTitle:'Welcome!',loginSub:'Log in to post and follow others.',editProfile:'Edit Profile',profLoc:'Area',profWork:'Occupation',profCover:'Cover photo',feedPostBtn:'Post',notifTitle:'Notifications',notifEmpty:'No notifications yet',notifReact:'reacted to your post',notifComment:'commented on your post',notifFollow:'started following you',notifLogin:'Log in to see notifications',tabFeed:'Feed',feedWrite:'Share your words with everyone',loginGoogle:'Log in with Google',weeklyBest:'Best post of the week',cmtNone:'No comments yet — write the first one',cmtPh:'Write a comment...',cmtLogin:'Log in to comment',delTxt:'Delete',topicsAll:'All',copyTxt:'Copy',copiedTxt:'Copied',reportTxt:'Report',reportedTxt:'Reported',topicPick:'Topic (optional)',loginBtn:'Log in',feedEmptyTopic:'No posts in this topic yet',newPost:'New Post',tabPosts:'My Posts',tabSaved:'Saved',savedEmpty:'Nothing saved yet - tap Save on any post and it will appear here.',postsEmpty:'No posts yet.',bioHint:'Add a bio',shareTxt:'Share',saveTxt:'Save',savedTxt:'Saved',deleteTxt:'Delete',delConfirm:'Delete this post?',listFollowers:'Followers',listFollowing:'Following',suggestTitle:'Suggested for you',relNow:'Just now',relMin:'min ago',relHour:'hr ago',relDay:'day ago',copied:'Copied',commentPh:'Write a comment...',commentEmpty:'No comments yet - write the first one.',sendTxt:'Send',peopleYou:'You',reactUpokari:'Helpful',reactLove:'Love',reactDua:'Dua',reactMasha:'MashaAllah',reactWow:'Wow',reactDefault:'Like',dailyDhikr:'Daily Dhikr',verLine:'Version 3.44 (Professional) · Bangladesh'}};
 function lngSetText(el,txt){for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3&&n.nodeValue.trim()){var pre=/^\s*/.exec(n.nodeValue)[0],suf=/\s*$/.exec(n.nodeValue)[0];n.nodeValue=pre+txt+suf;return}}el.textContent=txt}
 function applyLang(v){if(v!=='en')v='bn';curLang=v;var d=LNG[v];document.querySelectorAll('[data-lng]').forEach(function(el){var t=d[el.getAttribute('data-lng')];if(t!=null)lngSetText(el,t)});var ls=document.getElementById('langSelect');if(ls)ls.value=v;document.documentElement.lang=v}
 function setLang(v){try{localStorage.setItem('hidayah-lang',v)}catch(e){}applyLang(v)}
@@ -2379,6 +2380,187 @@ function renderAmalHome(){
     }).join('');
   }
 }
+
+/* Hidayah v3.62 - the GUIDED amal flow, exactly as the owner showed in
+   his Muslims Day screen recording (2026-12-03): the home card's button
+   starts a step-by-step journey - Quran passage of the day (listen /
+   read with meaning), Hadith of the day, then tap-counters for Darud
+   (10), Istighfar (100) and Zikir (33) - a celebration with confetti
+   after each step and a final summary. Content is Hidayah's own: Quran
+   passages via the existing AlQuran Cloud pipeline, hadiths from the
+   app's own 40. The inner checklist page is untouched. */
+var AF_CSS = '.af-head{display:flex;align-items:center;gap:10px;margin:2px 0 10px}'
+  + '.af-back{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}'
+  + '.af-back svg{width:20px;height:20px}.af-head b{font-size:19px}'
+  + '.af-segs{display:flex;gap:6px;margin:0 0 16px}.af-segs i{flex:1;height:5px;border-radius:3px;background:var(--border)}'
+  + '.af-segs i.on{background:#12a37c}.af-segs i.cur{background:#7cc9ae}'
+  + '.af-label{color:#12a37c;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px}'
+  + '.af-title{font-size:24px;font-weight:800;line-height:1.35;margin:8px 0 4px}'
+  + '.af-src{color:#12a37c;font-size:13.5px;font-weight:600}'
+  + '.af-sub{color:var(--muted);font-size:14px;margin-bottom:12px}'
+  + '.af-arb{font-family:"Amiri","Noto Naskh Arabic",serif;direction:rtl;text-align:right;font-size:23px;line-height:2.15;margin:10px 0}'
+  + '.af-arb-c{font-family:"Amiri","Noto Naskh Arabic",serif;direction:rtl;text-align:center;font-size:25px;line-height:2.1;margin:12px 0 6px}'
+  + '.af-translit{text-align:center;font-size:16.5px;font-weight:600;margin:4px 0}'
+  + '.af-mean{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.7;margin:2px 0 10px}'
+  + '.af-mean-l{color:var(--text);font-size:15.5px;line-height:1.85}'
+  + '.af-tipbox{background:linear-gradient(135deg,#0d5c46,#0a7a5c);color:#eafff6;border-radius:16px;padding:15px 16px;margin:14px 0;line-height:1.8;font-size:15px}'
+  + '.af-tipbox b{color:#ffe9a8}'
+  + '.af-listen{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:13px 15px;margin:12px 0;cursor:pointer;width:100%;text-align:left;color:var(--text)}'
+  + '.af-listen .pl{width:42px;height:42px;border-radius:50%;background:#12a37c;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}'
+  + '.af-listen .pl svg{width:20px;height:20px}.af-listen b{font-size:15.5px;display:block}.af-listen small{color:var(--muted)}'
+  + '.af-btn{display:block;width:100%;border:none;border-radius:999px;padding:15px;font-size:16.5px;font-weight:700;cursor:pointer;margin:10px 0;font-family:inherit}'
+  + '.af-btn.pri{background:#12a37c;color:#fff}.af-btn.sec{background:transparent;border:1.5px solid var(--border);color:var(--text)}'
+  + '.af-ayahs{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0}'
+  + '.af-bas{font-family:"Amiri","Noto Naskh Arabic",serif;direction:rtl;text-align:center;font-size:24px;color:#0d7a5c;margin-bottom:8px}'
+  + '.af-bnitem{border-top:1px dashed var(--border);padding:9px 0;font-size:15px;line-height:1.8}.af-bnitem:first-of-type{border-top:none}'
+  + '.af-bnitem b{color:#12a37c}'
+  + '.af-counter{width:210px;height:210px;margin:16px auto;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}'
+  + '.af-counter svg{width:210px;height:210px;transform:rotate(-90deg)}'
+  + '.af-cnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}'
+  + '.af-cnum b{font-size:52px;line-height:1}.af-cnum small{color:var(--muted);font-size:15px;margin-top:4px}'
+  + '.af-taphint{text-align:center;color:var(--muted);font-size:14px}'
+  + '.af-celeb{text-align:center;padding:26px 4px 8px}'
+  + '.af-check{width:92px;height:92px;border-radius:50%;background:#0d5c46;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}'
+  + '.af-check svg{width:48px;height:48px}'
+  + '.af-celeb .sm{color:#12a37c;font-size:14.5px;font-weight:600}'
+  + '.af-celeb h3{font-size:25px;line-height:1.45;margin:8px 0 10px}'
+  + '.af-celeb p{color:var(--muted);line-height:1.85;font-size:15px;max-width:420px;margin:0 auto 16px}'
+  + '.af-sumrow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--border);font-size:16px}'
+  + '.af-sumrow .ck{color:#12a37c;font-weight:800}.af-sumrow span{margin-left:auto;color:var(--muted);font-size:14.5px}'
+  + '.cfp{position:fixed;top:-14px;z-index:999;border-radius:2px;pointer-events:none;animation-name:cfFall;animation-timing-function:linear;animation-fill-mode:forwards}'
+  + '@keyframes cfFall{to{transform:translateY(105vh) rotate(640deg)}}';
+var afStyle = document.createElement('style');
+afStyle.textContent = AF_CSS;
+document.head.appendChild(afStyle);
+
+var AF_PASSAGES = [
+  {s:49, f:10, t:13, name:'সূরা আল-হুজুরাত', title:'ঐক্য, সম্মান ও তাকওয়া', sub:'ভ্রাতৃত্ব ও উত্তম আচরণ', refl:'মুমিনরা পরস্পর ভাই। উপহাস ও খারাপ ধারণা থেকে বিরত থাকুন; আল্লাহর কাছে সবচেয়ে সম্মানিত সে, যে সবচেয়ে মুত্তাকী।'},
+  {s:2, f:152, t:153, name:'সূরা আল-বাকারা', title:'স্মরণ ও ধৈর্য', sub:'যিকির, শোকর ও সবর', refl:'আল্লাহকে স্মরণ করলে তিনিও স্মরণ করেন। ধৈর্য ও নামাজের মাধ্যমে সাহায্য চান — আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।'},
+  {s:14, f:7, t:7, name:'সূরা ইবরাহীম', title:'কৃতজ্ঞতায় নেয়ামত বাড়ে', sub:'শোকরের প্রতিশ্রুতি', refl:'কৃতজ্ঞ হলে আল্লাহ নেয়ামত আরও বাড়িয়ে দেন। আজ পাওয়া একটি নেয়ামতের জন্য মন থেকে শোকর করুন।'},
+  {s:94, f:1, t:8, name:'সূরা আশ-শারহ', title:'কষ্টের পরেই স্বস্তি', sub:'আশা ও সান্ত্বনা', refl:'প্রতিটি কষ্টের সঙ্গেই আছে স্বস্তি। অবসর পেলে আল্লাহর ইবাদতে মন দিন এবং তাঁর দিকেই আকৃষ্ট হোন।'},
+  {s:103, f:1, t:3, name:'সূরা আল-আসর', title:'সময়ের মূল্য', sub:'ঈমান, আমল ও সবর', refl:'সময়ই সবচেয়ে বড় সম্পদ। ঈমান, সৎকাজ আর পরস্পরকে সত্য ও ধৈর্যের উপদেশ — এতেই মুক্তি।'},
+  {s:13, f:28, t:28, name:'সূরা আর-রাদ', title:'অন্তরের প্রশান্তি', sub:'আল্লাহর যিকিরে শান্তি', refl:'জেনে রাখুন, আল্লাহর স্মরণেই অন্তর প্রশান্ত হয়। মন অশান্ত হলে যিকিরে ফিরে আসুন।'},
+  {s:23, f:1, t:6, name:'সূরা আল-মুমিনূন', title:'সফল মুমিনের গুণ', sub:'নামাজে খুশু ও সংযম', refl:'সফল তারাই, যারা নামাজে বিনয়ী, অনর্থক কথা থেকে দূরে থাকে এবং আমানত ও প্রতিশ্রুতি রক্ষা করে।'}
+];
+var AF_TIPS = ['আজ কোনো ভালো কাজের আগে আল্লাহর জন্য নিয়তটি নতুন করে নিন।','আজ কারো সঙ্গে কথা বলার সময় জিহ্বা সংযত রাখুন — কাউকে কষ্ট দেবেন না।','আজ অজু ও পরিচ্ছন্নতায় যত্ন নিন, আর বেশি বেশি "আলহামদুলিল্লাহ" বলুন।','আজকের বাকি নামাজগুলো সময়মতো আদায়ের সংকল্প করুন।','আজ মন খুলে আল্লাহর কাছে নিজের প্রয়োজনগুলো চেয়ে নিন।','আজ কিছুক্ষণ "লা ইলাহা ইল্লাল্লাহ" যিকির করুন।','আজ কোনো ভাইয়ের জন্য এমন কল্যাণ কামনা করুন, যা নিজের জন্য করেন।','আজ রাগ উঠলে চুপ থেকে নিজেকে সংযত করুন — এটাই আসল শক্তি।','আজ ইসলামি জ্ঞানের একটি নতুন বিষয় শিখুন।','আজ প্রতিটি কথায় সত্য বলুন, যত ছোট বিষয়ই হোক।','ছোট হলেও একটি ভালো কাজ আজ থেকে নিয়মিত করার সংকল্প করুন।','আজ বাবা-মায়ের খোঁজ নিন, তাঁদের সন্তুষ্টির একটি কাজ করুন।','আজ ইসলামের পাঁচ ভিত্তির কোনটিতে ঘাটতি আছে, ভেবে দেখুন।','আজ কুরআন-হাদিসের একটি পাঠ মনোযোগ দিয়ে পড়ুন।','আজ কাউকে কুরআনের একটি আয়াত শেখান বা পৌঁছে দিন।','জ্ঞানের জন্য আজকের ছোট্ট চেষ্টাটুকুও আল্লাহর পথে — চালিয়ে যান।','আজ অন্তত একটি ওয়াক্তের নামাজ জামাআতে পড়ার চেষ্টা করুন।','আজ এশা জামাআতে পড়ুন এবং ফজরে ওঠার প্রস্তুতি নিয়ে ঘুমান।','সম্ভব হলে আগামী সোমবার বা বৃহস্পতিবার নফল রোজার নিয়ত করুন।','রোজার দিনে সেহরি ছাড়বেন না — তাতে বরকত আছে।','আরাফার দিনের রোজার ফজিলত মনে রেখে প্রস্তুতি নিন।','রোজাদারদের বিশেষ মর্যাদা স্মরণ করে নফল রোজায় আগ্রহী হোন।','আজ সামান্য হলেও কিছু সদকা করুন — সম্পদ কমবে না।','আজ কারো প্রয়োজনে এগিয়ে আসুন, সাধ্যমতো দিন।','আজ সবার সঙ্গে হাসিমুখে কথা বলুন — এটাও সদকা।','ছোট দানকে তুচ্ছ করবেন না — আজ সামান্য দিয়েই শুরু করুন।','আজ "সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজিম" বারবার পড়ুন।','আল্লাহর প্রতি সুধারণা রাখুন — তিনি আপনার ধারণা অনুযায়ীই দেন।','আজ কারো অনুপস্থিতিতে তার দোষচর্চা থেকে জিহ্বা বাঁচান।','আজ মায়ের সেবায় একটি বিশেষ কাজ করুন।','আজ কোনো আত্মীয়ের খোঁজখবর নিন — ফোন হলেও।','আজ বাবা-মায়ের কাছে আপনার জন্য দোয়া চেয়ে নিন।','আজকের যেকোনো অবস্থায় শোকর বা সবরের আমল করুন।','কষ্টের মুহূর্তে অভিযোগ না করে ধৈর্য ধরুন — এতে গুনাহ ঝরে।','বিপদ এলে প্রথম মুহূর্তেই নিজেকে সামলে নিন — এটাই প্রকৃত ধৈর্য।','আজ শরীর ও ঈমান — দুটোরই যত্নে একটি পদক্ষেপ নিন।','আজই আন্তরিক তওবা করুন — আল্লাহর হাত প্রসারিত আছে।','আজ কিছুক্ষণ মৃত্যুর কথা ভাবুন — আমলে গতি আসবে।','দুনিয়ার ভোগে মত্ত না হয়ে আজ পরকালের জন্য কিছু করুন।','তওবা কাল পর্যন্ত ফেলে রাখবেন না — আজই ফিরে আসুন।'];
+var AF_DARUD = {arb:'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ', tr:'আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিন ওয়া আলা আলি মুহাম্মাদ', mn:'হে আল্লাহ, মুহাম্মদ ও মুহাম্মাদের পরিবারের উপর রহমত বর্ষণ করুন।'};
+var AF_ISTIG = {arb:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', tr:'আস্তাগফিরুল্লাহ ওয়া আতুবু ইলাইহি', mn:'আমি আল্লাহর কাছে ক্ষমা চাই এবং তাঁর দিকে ফিরে আসি।'};
+var AF_ZIKIR = {arb:'سُبْحَانَ اللَّهِ', tr:'সুবহানাল্লাহ', mn:'আল্লাহ পবিত্র।'};
+
+function afDoy(){ var n = new Date(); return Math.floor((n - new Date(n.getFullYear(), 0, 0)) / 864e5); }
+function afPassage(){ return AF_PASSAGES[afDoy() % AF_PASSAGES.length]; }
+function afHadithIdx(){ return afDoy() % HADITHS.length; }
+function afTargets(){ var p = afPassage(); return {quran: p.t - p.f + 1, hadith: 1, darud: 10, istighfar: 100, zikir: 33}; }
+function afKeys(){ return ['quran', 'hadith', 'darud', 'istighfar', 'zikir']; }
+function afNames(){ return {quran:'কুরআন', hadith:'হাদিস', darud:'দরুদ', istighfar:'ইস্তেগফার', zikir:'যিকির'}; }
+function afDoneCount(a){ var T = afTargets(); return afKeys().filter(function(k){ return (a[k] || 0) >= T[k]; }).length; }
+function afFirstOpen(a){ var T = afTargets(); var ks = afKeys(); for (var i = 0; i < ks.length; i++){ if ((a[ks[i]] || 0) < T[ks[i]]) return i; } return -1; }
+
+var AF_STEP = 0, AF_AUDIO = null, AF_URLS = [], AF_AIDX = 0, AF_PLAYING = false, AF_PAIRS = null;
+function afStopAudio(){ if (AF_AUDIO){ try{ AF_AUDIO.pause(); }catch(e){} AF_AUDIO = null; } AF_PLAYING = false; }
+function afExit(){ afStopAudio(); showView('home'); }
+function afOpenStep(i){ AF_STEP = i; showView('amalflow'); }
+function afOpenFlow(){ var a = amal5Get(); var i = afFirstOpen(a); if (i < 0){ AF_STEP = 5; showView('amalflow'); } else afOpenStep(i); }
+function afSegsHtml(){ var a = amal5Get(); var T = afTargets(); var h = ''; afKeys().forEach(function(k, i){ var cls = (a[k] || 0) >= T[k] ? 'on' : (i === AF_STEP ? 'cur' : ''); h += '<i class="' + cls + '"></i>'; }); return h; }
+function afHead(stepLabel){ return '<div class="af-segs">' + afSegsHtml() + '</div>'; }
+function afConfetti(){ var cols = ['#e5484d', '#f5c518', '#3e9be9', '#8b5cf6', '#12a37c', '#ff8fab']; for (var i = 0; i < 26; i++){ var s = document.createElement('span'); s.className = 'cfp'; var sz = 5 + Math.random() * 6; s.style.left = (Math.random() * 100) + 'vw'; s.style.width = sz + 'px'; s.style.height = (Math.random() < .5 ? sz : sz * 2.2) + 'px'; s.style.background = cols[i % cols.length]; s.style.borderRadius = Math.random() < .4 ? '50%' : '2px'; s.style.animationDuration = (2.2 + Math.random() * 1.3) + 's'; s.style.animationDelay = (Math.random() * .45) + 's'; document.body.appendChild(s); (function(el){ setTimeout(function(){ el.remove(); }, 4200); })(s); } }
+function afSaveBtnHtml(next){ var logged = (typeof SB_USER !== 'undefined' && SB_USER); if (logged) return '<button class="af-btn pri" onclick="afNext()">' + next + '</button><button class="af-btn sec" onclick="afExit()">হোমে ফিরি</button>'; return '<button class="af-btn pri" onclick="showView(\'settings\')">লগইন করে আমলগুলো সেভ রাখি</button><button class="af-btn sec" onclick="afNext()">' + next + '</button>'; }
+function afNext(){ var a = amal5Get(); var i = afFirstOpen(a); afStopAudio(); if (i < 0){ AF_STEP = 5; afRender(); } else { AF_STEP = i; afRender(); } window.scrollTo(0, 0); }
+function afCelebrate(name, nextLabel){ var b = document.getElementById('afBody'); b.innerHTML = '<div class="af-celeb"><div class="af-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div class="sm">ছোট কিন্তু একটি অর্থবহ পদক্ষেপ</div><h3>আলহামদুলিল্লাহ! ' + name + ' সম্পন্ন হয়েছে।</h3><p>ইখলাসের সাথে করা প্রতিটি আমল আপনাকে আরেকটু আল্লাহর নিকটবর্তী করে। প্রতিদিন আরো একটু ভালো মুসলিম হবার এই যাত্রায় আল্লাহ আপনার সহায় হোন।</p>' + afSaveBtnHtml(nextLabel) + '</div>'; afConfetti(); window.scrollTo(0, 0); }
+function afComplete(key, celebName){ var a = amal5Get(); var T = afTargets(); a[key] = T[key]; amal5Save(a); renderAmalHome(); if (key === 'zikir'){ AF_STEP = 5; afRender(); } else afCelebrate(celebName, 'পরের ধাপটি সম্পন্ন করি'); }
+
+async function afLoadPassage(){ var p = afPassage(); var ck = 'hidayah-afq-' + p.s; try{ var c = localStorage.getItem(ck); if (c) return JSON.parse(c); }catch(e){} var j = await fetchJsonRetry('https://api.alquran.cloud/v1/surah/' + p.s + '/editions/quran-uthmani,bn.bengali,ar.alafasy', 2); var ar = null, bg = null, au = null; j.data.forEach(function(e){ if (e.edition.identifier === 'quran-uthmani') ar = e; if (e.edition.identifier === 'bn.bengali') bg = e; if (e.edition.identifier === 'ar.alafasy') au = e; }); var pairs = []; for (var n = p.f; n <= p.t; n++){ var A = ar.ayahs[n - 1], B = bg.ayahs[n - 1], U = au ? au.ayahs[n - 1] : null; pairs.push({n: n, a: A.text, b: B.text, au: U && U.audio ? U.audio : ''}); } try{ localStorage.setItem(ck, JSON.stringify(pairs)); }catch(e){} return pairs; }
+function afPlayToggle(){ var btn = document.getElementById('afPlayIco'); if (AF_PLAYING){ afStopAudio(); if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>'; var st = document.getElementById('afPlayState'); if (st) st.textContent = 'এখানেই বাজবে · শেষ পর্যন্ত শোনা আয়াত হিসেবে গোনা হবে'; return; } if (!AF_PAIRS) return; AF_URLS = AF_PAIRS.map(function(x){ return x.au; }).filter(Boolean); if (!AF_URLS.length){ if (typeof syToast === 'function') syToast('এই পাঠের অডিও পাওয়া যাচ্ছে না'); return; } AF_AIDX = 0; AF_PLAYING = true; if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'; var st2 = document.getElementById('afPlayState'); if (st2) st2.textContent = 'তিলাওয়াত চলছে…'; AF_AUDIO = new Audio(); AF_AUDIO.onended = function(){ AF_AIDX++; if (AF_AIDX < AF_URLS.length){ AF_AUDIO.src = AF_URLS[AF_AIDX]; AF_AUDIO.play(); } else { AF_PLAYING = false; var b2 = document.getElementById('afPlayIco'); if (b2) b2.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>'; var s3 = document.getElementById('afPlayState'); if (s3) s3.textContent = 'তিলাওয়াত শেষ হয়েছে'; } }; AF_AUDIO.src = AF_URLS[0]; AF_AUDIO.play(); }
+
+function afRender(){
+  var b = document.getElementById('afBody'); if (!b) return;
+  var sg = document.getElementById('afSegs'); if (sg) sg.innerHTML = afSegsHtml();
+  var a = amal5Get(); var T = afTargets();
+  if (AF_STEP === 5){ afSummary(b); return; }
+  var key = afKeys()[AF_STEP];
+  if (key === 'quran') afStepQuran(b);
+  else if (key === 'hadith') afStepHadith(b);
+  else afStepCounter(b, key);
+}
+function afStepQuran(b){
+  var p = afPassage();
+  b.innerHTML = '<div class="af-label">আজকের কুরআন পাঠ</div><div class="af-title">' + p.title + '</div><div class="af-sub">' + p.name + ' · ' + p.sub + ' · ' + bn(p.f) + '–' + bn(p.t) + ' আয়াত</div>'
+    + '<button class="af-listen" onclick="afPlayToggle()"><span class="pl" id="afPlayIco"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span><b>তিলাওয়াত শুনি</b><small id="afPlayState">এখানেই বাজবে · শেষ পর্যন্ত শোনা আয়াত হিসেবে গোনা হবে</small></span></button>'
+    + '<div class="af-tipbox"><b>ভাবুন</b><br>' + p.refl + '</div>'
+    + '<div id="afAyahBox"><p class="af-sub">আয়াতগুলো লোড হচ্ছে…</p></div>'
+    + '<button class="af-btn pri" onclick="afQuranRead()">আয়াতগুলো অর্থ সহ পড়েছি</button>'
+    + '<button class="af-btn sec" onclick="afQuranRead()">তিলাওয়াত শুনেছি ও অর্থ পড়েছি</button>';
+  AF_PAIRS = null;
+  afLoadPassage().then(function(pairs){ AF_PAIRS = pairs; var box = document.getElementById('afAyahBox'); if (!box) return; var arb = pairs.map(function(x){ return x.a + ' ﴿' + bn(x.n) + '﴾'; }).join(' '); var bns = pairs.map(function(x){ return '<div class="af-bnitem"><b>' + bn(x.n) + '.</b> ' + x.b + '</div>'; }).join(''); box.innerHTML = '<div class="af-ayahs"><div class="af-bas">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="af-arb">' + arb + '</div>' + bns + '</div>'; }).catch(function(){ var box = document.getElementById('afAyahBox'); if (box) box.innerHTML = '<p class="af-sub">আয়াত লোড হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।</p>'; });
+}
+function afQuranRead(){ afStopAudio(); afComplete('quran', 'কুরআন পাঠ'); }
+function afStepHadith(b){
+  var h = HADITHS[afHadithIdx()];
+  b.innerHTML = '<div class="af-label">আজকের হাদিস</div><div class="af-title">' + h.t + '</div><div class="af-src">' + h.s + (h.n ? ' · ' + h.n : '') + '</div>'
+    + '<div class="af-arb">' + h.a + '</div><p class="af-mean-l">' + h.m + '</p>'
+    + '<div class="af-tipbox"><b>আমল করুন</b><br>' + AF_TIPS[afHadithIdx()] + '</div>'
+    + '<button class="af-btn pri" onclick="afComplete(\'hadith\',\'হাদিস পাঠ\')">হাদিসটি পড়েছি</button>';
+}
+function afStepCounter(b, key){
+  var a = amal5Get(); var T = afTargets(); var c = a[key] || 0;
+  var D = key === 'darud' ? AF_DARUD : (key === 'istighfar' ? AF_ISTIG : AF_ZIKIR);
+  var title = key === 'darud' ? 'নবী <span style="font-family:\'Amiri\',serif">ﷺ</span>-এর প্রতি দরুদ পড়ি' : (key === 'istighfar' ? 'ক্ষমা চেয়ে ফিরে আসি' : 'আল্লাহর পবিত্রতা ঘোষণা করি');
+  var circ = 2 * Math.PI * 84; var f = Math.min(1, c / T[key]);
+  b.innerHTML = '<div class="af-label">আল্লাহর স্মরণে একটু সময়</div><div class="af-title">' + title + '</div>'
+    + '<div class="af-arb-c">' + D.arb + '</div><div class="af-translit">' + D.tr + '</div><div class="af-mean">' + D.mn + '</div>'
+    + '<div class="af-counter" onclick="afTapCount(\'' + key + '\')"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="var(--border)" stroke-width="11"/><circle cx="100" cy="100" r="84" fill="none" stroke="#12a37c" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>'
+    + '<div class="af-cnum"><b>' + bn(c) + '</b><small>/ ' + bn(T[key]) + '</small></div></div>'
+    + '<div class="af-taphint">গণনা করতে ট্যাপ করুন</div>';
+}
+function afTapCount(key){
+  var a = amal5Get(); var T = afTargets(); var c = a[key] || 0;
+  if (c >= T[key]) return;
+  a[key] = c + 1; amal5Save(a); renderAmalHome();
+  if (typeof hvVibrate === 'function') hvVibrate(25);
+  if (a[key] >= T[key]){ var nm = key === 'darud' ? 'দরুদ পাঠ' : (key === 'istighfar' ? 'ইস্তেগফার পাঠ' : 'যিকির'); setTimeout(function(){ afComplete(key, nm); }, 350); }
+  else afRender();
+}
+function afSummary(b){
+  var a = amal5Get(); var T = afTargets(); var N = afNames();
+  var units = {quran:'আয়াত', hadith:'হাদিস', darud:'বার', istighfar:'বার', zikir:'বার'};
+  var rows = afKeys().map(function(k){ return '<div class="af-sumrow"><span class="ck">✓</span>' + N[k] + '<span>' + bn(T[k]) + ' ' + units[k] + '</span></div>'; }).join('');
+  var logged = (typeof SB_USER !== 'undefined' && SB_USER);
+  b.innerHTML = '<div class="af-celeb"><div class="af-check" style="background:#0d5c46"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-3-7-7 3 0 5 1 6 3 0-4 2-8 7-10 0 8-2 14-6 14z"/><path d="M5 21c1-3 3-5 6-6"/></svg></div><div class="sm">আল্লাহর স্মরণে কিছুটা সময় ব্যয়</div><h3>আলহামদুলিল্লাহ!<br>আজকের আমল সম্পন্ন।</h3><p>আপনার এই আমলগুলোকে আল্লাহ ইখলাসের সাথে কবুল করুন।</p></div>' + rows
+    + (logged ? '<button class="af-btn pri" onclick="afExit()">হোমে ফিরি</button>' : '<button class="af-btn pri" onclick="showView(\'settings\')">লগইন করে আমলগুলো সেভ রাখি</button><button class="af-btn sec" onclick="afExit()">হোমে ফিরি</button>');
+  afConfetti();
+}
+/* card: circles open the flow at that step; the button starts the journey */
+function renderAmalHome(){
+  var a = amal5Get(); var T = afTargets(); var N = afNames();
+  var ICONS = {quran:'<svg class="ic"><use href="#i-quran"/></svg>', hadith:'<svg class="ic"><use href="#i-book"/></svg>', darud:'<svg class="ic"><use href="#i-heart"/></svg>', istighfar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.2 2.2-5.2 6-5.2 0 3.8-2 6-6 5.2z"/><path d="M12 13c0-3.2-2.2-5.2-6-5.2 0 3.8 2 6 6 5.2z"/></svg>', zikir:'<svg class="ic"><use href="#i-sun"/></svg>'};
+  var done = afDoneCount(a);
+  var txt = document.getElementById('amalCardTxt');
+  if (txt) txt.textContent = 'আজকের আমল · ' + bn(done) + '/৫';
+  var head = document.getElementById('amalHead');
+  if (head) head.textContent = done === 0 ? 'অল্প আমলই হোক, কিন্তু নিয়মিত হোক' : (done >= 5 ? 'আলহামদুলিল্লাহ!' : 'মাশাআল্লাহ, ' + bn(done) + 'টি আমল সম্পন্ন');
+  var sub = document.getElementById('amalCardSub');
+  if (sub){ if (done >= 5) sub.textContent = 'আজকের নির্বাচিত আমলগুলো সম্পন্ন। আল্লাহ কবুল করুন।'; else { var i = afFirstOpen(a); sub.textContent = 'পরেরটি: ' + N[afKeys()[i]] + ' — শুরু করি?'; } }
+  var row = document.getElementById('amalRingRow');
+  if (row){
+    var circ = 2 * Math.PI * 24;
+    row.innerHTML = afKeys().map(function(k, i){
+      var c = a[k] || 0; var dn = c >= T[k]; var f = Math.min(1, c / T[k]);
+      return '<div class="a5' + (dn ? ' done' : '') + '" onclick="afOpenStep(' + i + ')">'
+        + '<div class="a5ring"><svg class="rg" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#f3dce6" stroke-width="5"/><circle cx="28" cy="28" r="24" fill="none" stroke="' + (dn ? '#178a4c' : 'var(--pink)') + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - f)).toFixed(1) + '"/></svg>'
+        + '<span class="a5ic">' + (dn ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M20 6L9 17l-5-5"/></svg>' : ICONS[k]) + '</span></div>'
+        + '<div class="a5n">' + N[k] + '</div><div class="a5c">' + (dn ? 'শেষ' : bn(c) + '/' + bn(T[k])) + '</div></div>';
+    }).join('');
+  }
+  var card = row ? row.parentElement : null;
+  var btn = card ? card.querySelector('.abtn') : null;
+  if (btn){
+    var oi = afFirstOpen(a);
+    if (oi < 0){ btn.textContent = 'লগইন করে আমলগুলো সেভ রাখি →'; btn.onclick = function(){ if (typeof SB_USER !== 'undefined' && SB_USER){ AF_STEP = 5; showView('amalflow'); } else showView('settings'); }; }
+    else { btn.textContent = N[afKeys()[oi]] + ' দিয়ে শুরু করি →'; btn.onclick = function(){ afOpenFlow(); }; }
+  }
+}
+var _afShowView = showView;
+showView = function(id){ if (id !== 'amalflow') afStopAudio(); _afShowView(id); if (id === 'amalflow') afRender(); };
 
 function renderAccount(){renderProfileHead();refreshNotifBadge();var box=document.getElementById('accountBody');if(!box)return;var note='<p class="muted" style="margin:4px 0 10px">লগইন ছাড়াই সব ফিচার ব্যবহার করা যায়। লগইন করলে আপনার আমল, তাসবীহ, কাযা ও বুকমার্ক সব ডিভাইসে সিঙ্ক হবে।</p>';var msg=SB_MSG?('<p style="margin:8px 0;padding:9px 12px;border-radius:12px;background:'+(SB_MSG_OK?'#e7f6ec':'#fdecec')+';color:'+(SB_MSG_OK?'#157347':'#b02a2a')+';font-size:14px">'+sbEsc(SB_MSG)+'</p>'):'';
 if(SB_RECOVERY){box.innerHTML=note+'<p style="margin:6px 0"><b>নতুন পাসওয়ার্ড বসান</b></p><input id="acctNewPass" type="password" placeholder="নতুন পাসওয়ার্ড" autocomplete="new-password" style="width:100%;box-sizing:border-box;margin:5px 0"><button onclick="sbSetNewPassword()" style="width:100%;background:var(--pink);color:#fff;border:0;border-radius:24px;padding:11px 18px;font-weight:700;margin-top:6px">নতুন পাসওয়ার্ড সংরক্ষণ করুন</button>'+msg;return}
